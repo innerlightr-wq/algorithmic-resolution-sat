@@ -10,18 +10,22 @@
 ## Commands
 
     sh run_all.sh <python>                 # writes out/<timestamp>/*.log, prints totals
-    cd manuscript && latexmk -pdf main.tex # 6 pages, zero unresolved references
+    cd manuscript && latexmk -pdf main.tex # 17 pages, zero unresolved references
     cd lean && lean Ambiguity.lean         # prints the axiom profile
 
 ## Expected baseline
 
-    32 assertions, 0 failures
+    43 assertions, 0 failures
     byte-identical assertion lines across two runs
     6 Lean theorems, 0 sorry, axioms [propext, Quot.sound]
 
 Every printed assertion is a **computed boolean**, not a transcribed claim. All `F_2`
 algebra is exact integer bit arithmetic; all probability and modulus identities are
 checked in exact rational arithmetic.
+
+The one randomised element is the `n = 6` sample in `cpRev.py` R4, drawn from a
+`random.Random` seeded with a fixed constant, so the run is deterministic; the
+`n = 4` and `n = 5` parts of the same check are exhaustive over code pairs.
 
 ## Scripts
 
@@ -32,6 +36,7 @@ checked in exact rational arithmetic.
 | `code/cpCD.py` | cut-rank recovery from the price family; the connected extremiser audit |
 | `code/cpEFH.py` | minimax limits; the recovery formula; the marginal-visibility audit; the representation obstruction |
 | `code/cpResultE.py` | the complementary-projection identity over **every** subset of coordinates |
+| `code/cpRev.py` | additions for manuscript version 1.1: the cut-rank identity from actual flattening ranks over Q, the target range lemma, the coordinate-subspace witnesses, antisymmetry under complementation, the local Fourier identity over Q, the marginalisation lemma, matroid reconstruction, the marginal-price profile equivalence, and the fixed-`M` TV minimax |
 
 ## Lean proof coverage — exact scope
 

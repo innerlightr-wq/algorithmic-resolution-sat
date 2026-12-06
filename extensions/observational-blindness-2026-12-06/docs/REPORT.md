@@ -3,9 +3,15 @@
 Final audit, 6 December 2026. Workspace
 `(final-audit workspace)/`.
 
+> **v0.4.1 status.** This report records the v0.4.0 final audit and is kept as that
+> record. Current state: **43 assertions, 43 PASS, 0 FAIL**, byte-identical across two
+> runs; manuscript **version 1.1**, **17 pages**, zero unresolved references; Lean
+> unchanged. See `CORRECTION_LEDGER.md` items V1–V10 and the repository `CHANGELOG.md`.
+
 **32 assertions, 32 PASS, 0 FAIL**, byte-identical across two runs. Six Lean 4.36.0
 theorems, no imports, 0 `sorry`, axioms `[propext, Quot.sound]`. Manuscript compiles
-to 5 pages with zero unresolved references.
+to 5 pages with zero unresolved references. *(The page count stated here was for an
+intermediate build; the v0.4.0 PDF is 6 pages and the v0.4.1 PDF is 17.)*
 
 **Repository verified independently:** `fa88b2c1318635f39ebd7ba6c5151edf8d666619`,
 `main`, tag `v0.3.0` only, clean tree. All four earlier campaigns preserved unmodified

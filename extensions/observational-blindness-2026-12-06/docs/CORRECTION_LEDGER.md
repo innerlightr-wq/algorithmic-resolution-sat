@@ -75,3 +75,70 @@ a fibre width, not for the algebra.
 * **The relationship between `κ` and the super-resolution condition number.** The
   exponents differ (`n−1` versus `2p−1` in the error) because the problems differ;
   the precise relationship is **not** established.
+
+## Corrections made in v0.4.1 (manuscript version 1.1)
+
+Nothing in v0.4.0 was mathematically wrong; what follows are defects of *statement*,
+*scope* and *released code*, all found in review of the compiled version 1.0.
+
+**V1. Characteristic two was dismissed too briefly.** Version 1.0 said only that in
+characteristic two "the Hadamard matrix has rank one and `|C| = 0`". The second clause
+is false for the zero code: `|C| = 2^{dim C} = 1` there. The statement is now
+qualified — the scalar vanishes **precisely for positive-dimensional** codes — and the
+non-invertibility of `H` is given as the independent reason the equivalence is
+unavailable in either case.
+
+**V2. `s ≥ 2` was in the definition but its role was unstated.** Minimum distance two
+requires a weight-two `u`, which exists only for `s ≥ 2`; at `s = 1` the construction
+degenerates (`C_1 = D_1`). The hypothesis is now carried in the theorem statement and
+its role is pointed out at the step that uses it.
+
+**V3. The `|R| > n/2` case of the sharp theorem was asserted, not proved.** Version
+1.0 gave the marginal-exclusion argument only for the case `|R| ≤ s`. The proof now
+passes to the complementary projection through a new antisymmetry corollary, using the
+common connectivity identity `λ(R) = λ(Rᶜ)` together with `λ_C = λ_D` (which the
+observer supplies, since `O₀` determines every labelled cut rank).
+
+**V4. The abstract overstated the construction's reach.** The `r − 1` separation is
+for regions **inside the first block**; the general sharp value is
+`min(|R|, n−|R|) − 1`. Both are now stated.
+
+**V5. The marginal-price profile was conflated with the price family.** Version 1.0's
+proposition sat beside the `O₀` results without saying that marginal prices are
+**not** part of `O₀`: `O₀` prices the full tensor and is dual-blind, the profile
+prices contracted tensors on subsets and is dual-sensitive. The distinction is now
+explicit, the proposition has a proof, and its placement, field and marginalisation
+assumptions (nondegenerate placements, characteristic `≠ 2`, ordinary tensor
+marginal — not existential projection) are stated.
+
+**V6. "All claims are verified by exact scripts" was inaccurate.** Analytical proofs,
+finite computational checks and Lean verification are now separated in §14, with the
+actual ranges and counts given, and with the explicit statement that the finite checks
+are not proofs of the general statements.
+
+**V7. The AI-assistance disclosure named only one assistant.** ChatGPT (OpenAI) and
+Claude (Anthropic) are now both named, with their respective contributions.
+
+**V8. Dead and incorrect helper in released code.** `code/lib.py` shipped a function
+`hadamard_gf2` whose body ignored both of its index arguments and therefore did not
+compute a Hadamard transform. **No check script ever called it**, so no published
+assertion depended on it and no result changes. It is removed in v0.4.1 rather than
+repaired: the local Fourier identity is only ever asserted in characteristic `≠ 2`,
+where the correct `hadamard_all` applies. The identity itself is now verified
+coefficientwise over `Q` in `code/cpRev.py` (check R5).
+
+**V9. Statements proved for the first time in version 1.1 had no computational
+check.** `code/cpRev.py` adds 11 assertions covering all of them, bringing the suite
+to 43.
+
+**V10. The v0.4.0 manifest listed an untracked build artefact.** `SHA256SUMS.txt`
+included `./code/__pycache__/lib.cpython-314.pyc`, a byte-code cache that is
+gitignored, interpreter-version specific and not reproducible. It is dropped from the
+v0.4.1 manifest, which now covers 33 source, data, log and document files, all of them
+tracked. `sha256sum -c SHA256SUMS.txt` passes on a clean checkout.
+
+**Consistency note.** The four pre-existing verification logs
+(`cpAB.log`, `cpCD.log`, `cpEFH.log`, `cpResultE.log`) are **byte-identical** to the
+v0.4.0 ones. Only `out/RUN1.txt`, `out/RUN2.txt` (totals 32 → 43) and the new
+`cpRev.log` differ. That is the intended signature of a revision that changed
+statements and proofs but no mathematics.

@@ -1,9 +1,10 @@
 # Observational blindness and dynamical confinement (2026-12-06)
 
-Extension accompanying release **v0.4.0**.
+Extension accompanying release **v0.4.1** (first released as **v0.4.0**; the v0.4.0
+tag is unchanged and v0.4.1 is a corrective release carrying manuscript version 1.1).
 
 **Paper:** *Exact Observational Blind Spots and the Limits of Constraint-Based
-Predictability in Boolean Solution Spaces* — `manuscript/main.pdf`, source
+Predictability in Boolean Solution Spaces* — version 1.1, `manuscript/main.pdf`, source
 `manuscript/main.tex`.
 
 ## What this contains
@@ -28,11 +29,23 @@ a coordinate region `R`.
 
 ## Reproduction
 
-    sh run_all.sh <python>          # standard library only; 32 assertions; run twice
+    sh run_all.sh <python>          # standard library only; 43 assertions; run twice
     cd manuscript && latexmk -pdf main.tex
     cd lean && lean Ambiguity.lean  # 6 theorems, 0 sorry, axioms [propext, Quot.sound]
 
 `REPRODUCIBILITY.md` has the full instructions and the SHA-256 manifest.
+
+### What changed in v0.4.1
+
+Manuscript version 1.1 adds complete standalone proofs of the five main theorems
+(including the `|R| > n/2` case, handled via the complementary projection and the
+common connectivity identity `λ(R) = λ(Rᶜ)`), a formal setting section defining the
+target, observer, observational fibre, ambiguity modulus and minimax estimator, the
+`s ≥ 2` and characteristic-`≠ 2` qualifications, a rigorous proof and explicit
+assumptions for the marginal-price profile, accurate three-way verification language,
+a dual ChatGPT/Claude assistance disclosure, and citations to the antecedent work.
+`code/cpRev.py` adds 11 assertions covering every statement proved for the first time
+in version 1.1. **No mathematical result was withdrawn or weakened.**
 
 ## Scope, stated plainly
 
