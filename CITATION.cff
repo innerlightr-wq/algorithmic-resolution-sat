@@ -7,8 +7,8 @@ authors:
     given-names: "Elias"
     orcid: "https://orcid.org/0009-0007-0190-9143"
     affiliation: "Independent Researcher"
-date-released: 2026-10-28
-version: "0.3.0"
+date-released: 2026-12-06
+version: "0.4.0"
 repository-code: "https://github.com/innerlightr-wq/algorithmic-resolution-sat"
 license: Apache-2.0
 abstract: >-
@@ -49,6 +49,49 @@ references:
     year: 2026
     doi: "10.5281/zenodo.18269283"
     notes: "Version DOI; concept DOI 10.5281/zenodo.18236865."
+  # --- added for v0.4.0 (observational-blindness extension) ---
+  - type: article
+    title: "Euclidean Geometry in the Asymptotic Spectrum of Tensors"
+    authors:
+      - name: "OpenAI"
+    date-released: "2026-11-24"
+    url: "https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+    notes: "External mathematical dependency of the v0.4.0 extension. Used: Theorem 1.1(1) and 1.1(2), eq. (2.2), monotonicity under local maps. sha256 7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5. PDF not redistributed; licence not established."
+  - type: article
+    title: "On Local Equivalence, Surface Code States and Matroids"
+    url: "https://arxiv.org/abs/0911.1571"
+    notes: "Local-Clifford provenance of the blindness mechanism (established prior result)."
+  - type: article
+    title: "Homological invariants of stabilizer states"
+    url: "https://arxiv.org/abs/quant-ph/0611131"
+    notes: "Invariance of entanglement invariants across arbitrary groupings of parties."
+  - type: article
+    title: "Matroid Pathwidth and Code Trellis Complexity"
+    authors:
+      - family-names: "Kashyap"
+        given-names: "Navin"
+    url: "https://arxiv.org/abs/0705.1384"
+    notes: "Trellis-width equals matroid pathwidth; connectivity function and its self-duality."
+  - type: article
+    title: "The Connectivity of Boolean Satisfiability: Computational and Structural Dichotomies"
+    url: "https://arxiv.org/abs/cs/0609072"
+    notes: "Solution-graph connectivity; prior art for the single-variable case of mobility."
+  - type: article
+    title: "On the solution-space geometry of random constraint satisfaction problems"
+    authors:
+      - family-names: "Achlioptas"
+        given-names: "Dimitris"
+      - family-names: "Ricci-Tersenghi"
+        given-names: "Federico"
+    notes: "Frozen variables; prior art for the |R| = 1 case of regional mobility."
+  - type: article
+    title: "Functional observability and target state estimation in large-scale networks"
+    url: "https://doi.org/10.1073/pnas.2113750119"
+    notes: "Target-specific identifiability framing; the ambiguity modulus is not claimed as new."
+  - type: article
+    title: "Super-resolution of near-colliding point sources"
+    url: "https://arxiv.org/abs/1904.09186"
+    notes: "Established minimax rate SRF^{2p-1} eps for JOINT cluster recovery -- a DIFFERENT exponent from the single-direction linearised rate; the two are not identified."
 preferred-citation:
   type: article
   title: "Algorithmic Resolution and Solver-Dependent Observational Geometry in SAT Solution Spaces"
@@ -59,4 +102,7 @@ preferred-citation:
       affiliation: "Independent Researcher"
   year: 2026
   # No DOI yet -- to be added after Zenodo deposition of this repository.
+  # v0.4.0 adds extensions/observational-blindness-2026-12-06/ (new manuscript:
+  # "Exact Observational Blind Spots and the Limits of Constraint-Based
+  # Predictability in Boolean Solution Spaces", version 1.0).
   # The antecedent paper and the ERV note have their own DOIs; see "references".

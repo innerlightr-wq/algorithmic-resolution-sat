@@ -1,0 +1,112 @@
+==============================================================================
+A  the four observers, specified separately and never pooled
+==============================================================================
+   O_0  the complete Euclidean tensor-price family at all labeled placements.
+        We use exactly ONE proven consequence of it: the labeled cut-rank profile
+        (Checkpoint C).  No arbitrary spectral price is ever evaluated numerically.
+   O_1  O_0 together with code dimension, solution cardinality, and all labeled
+        bipartition ranks.  (By Checkpoint C the ranks are redundant given O_0.)
+   O_2  O_1 together with every LABELED coordinate marginal under uniform solution
+        sampling.
+   O_3  O_2 together with the complete Hamming-distance distribution, the covering
+        radius relative to the full cube, and the connectivity-component counts at
+        every Hamming threshold.
+   Observational equivalence for O_i is equality of the tuple O_i(C) = O_i(D).
+   EVERY theorem below names its observer and its code class.
+
+==============================================================================
+B0  THE SPECIFICATION ERROR IN THE PREVIOUS CAMPAIGN -- CONFIRMED
+==============================================================================
+   The previous campaign reported omega(0) = min(|R|, n-|R|) on the full class.  Its
+   observation function used
+       marg = tuple(sorted( ... ))
+   i.e. the UNLABELED multiset of coordinate marginals.  The brief's concern is
+   therefore CORRECT: that observer is strictly weaker than O_2, and the full-class
+   extremizer is inadmissible once the marginals are labeled.
+   MECHANISM (the brief's B2 argument, verified).  A confinement difference of |R|
+   with equal cut ranks forces projected dimensions 0 and |R|, by
+       I_dyn(R) = |R| - dim(pi_R C) + lambda(R).
+   A zero-dimensional projection means every coordinate of R is FIXED; a full-
+   dimensional projection means every coordinate of R has a UNIFORM marginal.  Those
+   cannot agree under O_2.
+
+==============================================================================
+B1  the general upper bound for ARBITRARY equivalent codes
+==============================================================================
+   THEOREM B1.  Let C, D have the same dimension and the same cut rank at R, i.e.
+   lambda_C(R) = lambda_D(R) = lambda.  Then
+       I_dyn^C(R) - I_dyn^D(R) = dim(pi_R D) - dim(pi_R C),
+   directly from I_dyn(R) = |R| - dim(pi_R C) + lambda(R).  Since
+   0 <= dim(pi_R C) <= |R| and, applying the same identity at R^c together with
+   dim(pi_S C) = |S| - d_visible(S) and ker(pi_{R^c}|_C) = C[R],
+       |I_dyn^C(R) - I_dyn^D(R)|  <=  min(|R|, n-|R|) - lambda(R).
+   This needs NEITHER duality NOR connectedness -- only equal dimension and equal
+   cut rank at R, both of which O_1 supplies.
+
+==============================================================================
+B5  EXHAUSTIVE CENSUS with separate keys for O_1, O_2, O_3
+==============================================================================
+      n  obs  #codes  #conn  r   omega_ALL  pred   omega_CONN  pred
+      4  O1  35      6      1   1          1      0           0
+      4  O1  35      6      2   2          2      1           1
+      4  O1  35      6      3   1          1      0           0
+      4  O2  35      6      1   0          0      0           0
+      4  O2  35      6      2   1          1      1           1
+      4  O2  35      6      3   0          0      0           0
+      4  O3  35      6      1   0          0      0           0
+      4  O3  35      6      2   1          1      1           1
+      4  O3  35      6      3   0          0      0           0
+      6  O1  1395    320    1   1          1      0           0
+      6  O1  1395    320    2   2          2      1           1
+      6  O1  1395    320    3   3          3      2           2
+      6  O1  1395    320    4   2          2      1           1
+      6  O1  1395    320    5   1          1      0           0
+      6  O2  1395    320    1   0          0      0           0
+      6  O2  1395    320    2   1          1      1           1
+      6  O2  1395    320    3   2          2      2           2
+      6  O2  1395    320    4   1          1      1           1
+      6  O2  1395    320    5   0          0      0           0
+      6  O3  1395    320    1   0          0      0           0
+      6  O3  1395    320    2   1          1      1           1
+      6  O3  1395    320    3   2          2      2           2
+      6  O3  1395    320    4   1          1      1           1
+      6  O3  1395    320    5   0          0      0           0
+      smallest extremizing witness, O1, n=6, r=1: I_dyn = 0 and 1
+         dim pi_R = 1 and 0;  lambda = 0 and 0
+         labeled marginals (4, 0, 4, 4, 4, 0) and (0, 4, 4, 0, 4, 4)
+      smallest extremizing witness, O1, n=6, r=2: I_dyn = 0 and 2
+         dim pi_R = 2 and 0;  lambda = 0 and 0
+         labeled marginals (4, 4, 4, 0, 4, 0) and (0, 0, 4, 4, 4, 4)
+      smallest extremizing witness, O1, n=6, r=3: I_dyn = 0 and 3
+         dim pi_R = 3 and 0;  lambda = 0 and 0
+         labeled marginals (4, 4, 4, 0, 0, 0) and (0, 0, 0, 4, 4, 4)
+      smallest extremizing witness, O2, n=6, r=2: I_dyn = 1 and 2
+         dim pi_R = 2 and 1;  lambda = 1 and 1
+         labeled marginals (4, 4, 4, 4, 4, 4) and (4, 4, 4, 4, 4, 4)
+      smallest extremizing witness, O2, n=6, r=3: I_dyn = 1 and 3
+         dim pi_R = 3 and 1;  lambda = 1 and 1
+         labeled marginals (4, 4, 4, 4, 4, 4) and (4, 4, 4, 4, 4, 4)
+
+   SCOPE DISCIPLINE, as the brief requires.  What is COMPUTATIONALLY verified above is
+   equality of the NECESSARY INVARIANTS that define each observer.  Full observational
+   equivalence for the LOWER-BOUND witnesses is established MATHEMATICALLY, not
+   numerically: for the connected extremizers C_s / D_s it follows from exact local
+   Fourier equivalence (Checkpoint D), which gives equality of every compatible
+   spectral price at every placement.  For the O_1 witnesses the cut-rank profiles are
+   identically zero, which is verified directly.  No arbitrary spectral price was
+   evaluated numerically anywhere.
+==============================================================================
+A/B  observer specification and the sharp ambiguity theorem
+==============================================================================
+   [PASS] A  the four observers are implemented as separate keys and results are never pooled across them   see lib.py: O0, O1, O2, O3; each theorem below is reported per observer
+   [PASS] B0  the previous full-class extremizer is the coordinate-subspace pair, and it is O_1-equivalent but NOT O_2-equivalent   I_dyn = 0 versus 3 at R = [0, 1, 2]; labeled marginals (4, 4, 4, 0, 0, 0) versus (0, 0, 0, 4, 4, 4); the UNLABELED multisets are equal, which is why the earlier observer admitted it
+   [PASS] B0b  mechanism confirmed on the witness: dim pi_R = 0 and 3, with the first all-fixed and the second all-uniform   dim pi_R C = 3, dim pi_R D = 0
+   [PASS] B1  the identity and the bound hold for ARBITRARY equal-dimension pairs with equal cut rank at R -- no duality, no connectedness   210602 (code pair, region) cases with matching cut rank, n = 4,6,8
+   [PASS] B5  EXACT moduli, by exhaustive enumeration over EVERY half-dimensional code:
+          omega_{f_R,O_1}(0) = min(|R|, n-|R|)       on the full class
+          omega_{f_R,O_2}(0) = omega_{f_R,O_3}(0) = min(|R|, n-|R|) - 1  on the FULL class
+          and = min(|R|, n-|R|) - 1 on the connected class for ALL THREE observers   n = 4 and 6, all 2^n - 2 regions, all three observer keys computed separately
+   [PASS] B2  THE LABELED-MARGINAL CORRECTION IS VALID: adding labeled marginals reduces the full-class modulus by exactly one, WITHOUT any connectedness hypothesis
+   [PASS] B4  AND THE TWO MECHANISMS DO NOT STACK: under O_2 or O_3 connectedness buys NOTHING further, because the stronger observer already imposes the reduction.  The earlier statement 'connectedness is worth one bit' is only true relative to an observer WITHOUT labeled marginals   omega_ALL = omega_CONN at every (n, r) under O_2 and O_3
+   [PASS] B5b  machine-readable census written to data/census.json
+   -> all assertions in this block: PASS
