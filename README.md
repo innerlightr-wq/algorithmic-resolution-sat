@@ -42,9 +42,12 @@ algorithmic-resolution-sat/
 │   ├── certified-resolution-2026-10-27/
 │   │                Certified resolution past the n<=20 enumeration ceiling
 │   │                (n = 32, 48, 64) + an equal-size control on the central ordering
-│   └── solver-budget-selection-pilot-2026-10-27/
-│                    Prospective pilot: common time budget, equal retained size,
-│                    prefix vs uniform-subsample selection
+│   ├── solver-budget-selection-pilot-2026-10-27/
+│   │                Prospective pilot: common time budget, equal retained size,
+│   │                prefix vs uniform-subsample selection
+│   └── observational-blindness-2026-12-06/
+│                    Exact observational blind spots for dynamical confinement in
+│                    binary linear constraint systems (release v0.4.0)
 ├── data/
 │   ├── phase2/     Frozen WalkSAT results and verification logs
 │   ├── phase3/     Frozen CDCL results and verification logs
@@ -118,6 +121,46 @@ from a uniform subsample of everything recorded in the budget?
 See also [`docs/ADDENDUM_2026-10-27.md`](docs/ADDENDUM_2026-10-27.md), which
 corrects a coverage-matching labelling error in this README and in
 `docs/SOURCE_OF_TRUTH.md` without editing the frozen reports.
+
+### `observational-blindness-2026-12-06/` (release v0.4.0)
+
+Paper: *Exact Observational Blind Spots and the Limits of Constraint-Based
+Predictability in Boolean Solution Spaces*
+([`manuscript/main.pdf`](extensions/observational-blindness-2026-12-06/manuscript/main.pdf)).
+
+For a binary linear code `C` the indicator tensor `T_C` is a CSS stabiliser state, and
+the transversal Hadamard is a local Clifford operation carrying it to `T_{C⊥}`. **That
+equivalence, and the invariance of entanglement-type invariants under it, are
+established prior results**, as are the cut-rank / trellis-state-complexity / matroid
+connectivity identities and the optimal-recovery and functional-observability
+frameworks. This extension gives their sharp specialisation to a **dynamical** target:
+the confinement `I_dyn(R) = rank(H_R)` of a transition mechanism restricted to a
+coordinate region `R`, under uniformly proposed increments supported in `R`.
+
+- A **connected**, equal-dimensional, mutually dual code pair on `2s` coordinates with
+  uniform coordinate marginals, primal and dual minimum distance two, no fixed and no
+  completely free coordinate, Hamming-isometric, agreeing on **every** compatible
+  spectral price at **every** labelled placement and on **every** labelled flattening
+  rank — whose region confinement nevertheless differs by `r − 1`, i.e. admissible
+  increment counts `1` and `2^{r−1}`.
+- The **exact** ambiguity modulus, per explicitly separated observer:
+  `min(|R|, n−|R|)` when coordinate marginals are *unlabelled*, and
+  `min(|R|, n−|R|) − 1` once they are *labelled* — the latter requiring **no**
+  connectedness hypothesis.
+- Minimax limits: additive `(min(|R|,n−|R|) − 1)/2`, `⌈·/2⌉` for integer estimators,
+  and a forced multiplicative factor `2^{(r−1)/2}` for the increment count.
+- Recovery: `I_dyn(R) = |R| − log₂|π_R C| + λ(R)` and, by rank–nullity and using **no
+  tensor information at all**, `I_dyn(R) = |R| − dim C + log₂|π_{Rᶜ} C|`. Tensor
+  geometry is therefore **not** necessary for recovery.
+- A scoped representation-dependent obstruction: for a multiplicity-sensitive
+  clause-selection rule the minimax total-variation error is exactly `1 − 1/k`.
+
+**Scope, stated plainly.** No flaw in the external tensor paper is claimed or implied.
+Two pre-registered solver-prediction experiments **did not** demonstrate held-out
+improvement; they are retained as negative results and motivated the mathematical
+redirection, but they do **not** prove that all constraint-based predictors must fail.
+The Lean 4 file certifies **arithmetic cores only**. The extremal results were **not
+located in the literature reviewed**, and exhaustive priority is **not** claimed.
 
 ## Reproducibility
 

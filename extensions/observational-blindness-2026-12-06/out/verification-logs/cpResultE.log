@@ -1,0 +1,30 @@
+==============================================================================
+Result E -- the complementary-projection identity
+==============================================================================
+   THEOREM E'.  For every binary linear code C of length n and every R,
+       I_dyn^C(R)  =  |R| - dim C + log2 |pi_{R^c} C|.
+   PROOF.  The restriction of pi_{R^c} to C has kernel
+       { c in C : c vanishes on R^c }  =  { c in C : supp(c) subset R }  =  C[R],
+   so rank-nullity gives
+       dim pi_{R^c} C  =  dim C - dim C[R],     i.e.  dim C[R] = dim C - dim pi_{R^c} C.
+   Substituting into I_dyn^C(R) = |R| - dim C[R] finishes.   QED
+   SIGNIFICANCE.  The right-hand side involves ONLY the code dimension and the
+   cardinality of the projection onto the COMPLEMENT of the region.  No cut rank, no
+   tensor price, no boundary-coupling term.  So complementary projected cardinality
+   together with known code dimension SUFFICES to recover confinement, and
+   TENSOR GEOMETRY IS NOT NECESSARY FOR RECOVERY.
+      s   r   I_dyn(C_s)  I_dyn(D_s)  dim pi_Rc C_s  dim pi_Rc D_s
+      6   1   1           1           6              6
+      6   2   2           1           6              5
+      6   3   3           1           6              4
+      6   4   4           1           6              3
+      6   5   5           1           6              2
+      6   6   6           1           6              1
+==============================================================================
+E'  the complementary-projection identity
+==============================================================================
+   [PASS] E'  dim C[R] = dim C - dim pi_{R^c} C, and hence I_dyn^C(R) = |R| - dim C + log2|pi_{R^c} C|, exactly   51000 (code, region) pairs over EVERY subset of coordinates, 2 <= n <= 9
+   [PASS] E'(consistency)  the two recovery formulas agree everywhere, so the lambda-term version and the complement version are the same statement in different coordinates   19760 (code, region) pairs
+   [PASS] E'(extremal)  on the connected extremiser the complement-projection identity reproduces I_dyn = r and 1, and the two codes differ in dim pi_{R^c} by exactly r-1   so the single sufficient complementary scalar may equally be taken on the complement
+   [PASS] E'(scope)  recovery therefore needs NO tensor information at all: code dimension plus one projected cardinality suffices.  Tensor geometry is NOT necessary for recovery, and the manuscript must not imply otherwise
+   -> all assertions in this block: PASS

@@ -1,0 +1,38 @@
+--- cpAB
+     [PASS] A  the four observers are implemented as separate keys and results are never pooled across them   see lib.py: O0, O1, O2, O3; each theorem below is reported per observer
+     [PASS] B0  the previous full-class extremizer is the coordinate-subspace pair, and it is O_1-equivalent but NOT O_2-equivalent   I_dyn = 0 versus 3 at R = [0, 1, 2]; labeled marginals (4, 4, 4, 0, 0, 0) versus (0, 0, 0, 4, 4, 4); the UNLABELED multisets are equal, which is why the earlier observer admitted it
+     [PASS] B0b  mechanism confirmed on the witness: dim pi_R = 0 and 3, with the first all-fixed and the second all-uniform   dim pi_R C = 3, dim pi_R D = 0
+     [PASS] B1  the identity and the bound hold for ARBITRARY equal-dimension pairs with equal cut rank at R -- no duality, no connectedness   210602 (code pair, region) cases with matching cut rank, n = 4,6,8
+     [PASS] B5  EXACT moduli, by exhaustive enumeration over EVERY half-dimensional code:
+     [PASS] B2  THE LABELED-MARGINAL CORRECTION IS VALID: adding labeled marginals reduces the full-class modulus by exactly one, WITHOUT any connectedness hypothesis
+     [PASS] B4  AND THE TWO MECHANISMS DO NOT STACK: under O_2 or O_3 connectedness buys NOTHING further, because the stronger observer already imposes the reduction.  The earlier statement 'connectedness is worth one bit' is only true relative to an observer WITHOUT labeled marginals   omega_ALL = omega_CONN at every (n, r) under O_2 and O_3
+     [PASS] B5b  machine-readable census written to data/census.json
+--- cpCD
+     [PASS] C(iii)  every rank-k matrix over Q has the same rank as the padded k-by-k identity, and invertible row/column operations relate them in BOTH directions, so they are mutually locally restrictable   3000 random rational matrices
+     [PASS] C  therefore the complete labeled price family DETERMINES every labeled cut rank, exactly, with no numerical evaluation of any spectral price   this is a scope statement about the price family, NOT a flaw in the paper: the family does contain the cut ranks; what it cannot contain is the dual-sensitive part
+     [PASS] C1  O_1 reduces to (price family + dimension + cardinality), and the census of Checkpoint B is unchanged because its O_1 key already used exactly the cut-rank profile as the price-family proxy
+     [PASS] D  all eleven properties verified from first principles for s = 2..8 (cut-rank and connectedness checks exhaustive for n <= 12)   including the systematic forms G_C = [J | I_s] and H_C = [I_s | J]
+     [PASS] D(connectedness)  the fundamental bipartite graph of A = J is K_{s,s}, connected for every s = 2..8, which gives matroid connectedness in one line   verified as a graph computation, independently of the lambda_M census
+     [PASS] D(mobility)  I_dyn^{C_s}(R) = r and I_dyn^{D_s}(R) = 1, so the admissible increment counts are 1 and 2^{r-1}: a factor 2^{r-1}   35 (s,r) pairs, 2 <= s <= 8
+     [PASS] D(distinctions)  both codes have minimum distance 2, so the single-bit solution graph is totally disconnected in both, despite matroid connectedness
+--- cpEFH
+     [PASS] E  the integer minimax error on a fiber of width w is exactly ceil(w/2)   w = 0..11, brute force over integer estimators
+     [PASS] E(table)  at n = 10, r = 5 the unavoidable additive error is 2.0 bits of confinement, or 2 for an integer estimator
+     [PASS] E1  the geometric mean is the exact multiplicative minimax estimate, with worst-case factor sqrt(b/a)   4000 random intervals, checked against a 401-point grid
+     [PASS] E1b  on the extremal construction the admissible-increment counts are 1 and 2^{r-1}, so ANY estimator of the increment count is wrong by a multiplicative factor of at least 2^{(r-1)/2} on one of the two indistinguishable systems   s = 2..8, r = 1..s; e.g. r = 7 forces a factor 8 = 2^3
+     [PASS] E1c  SCOPE: every statement here is conditional on the specified transition model -- uniform proposals over increments supported in R, including zero, conditioned on admissibility.  None of it is an impossibility theorem for arbitrary SAT-solver trajectories
+     [PASS] F  I_dyn(R) = |R| - log2|pi_R C| + lambda_C(R), exactly   1680 (code, region) pairs, 2 <= n <= 8.  Three terms: available coordinate freedom |R|; projected freedom log2|pi_R C|; boundary coupling lambda
+     [PASS] F(necessity, precise sense)  conditional on |R| and lambda_C(R), the map dim pi_R C <-> I_dyn(R) is a BIJECTION (an affine involution with slope -1), so projected dimension and confinement determine each other -- but this does NOT say projected cardinality is the uniquely possible complementary observable   any observable determining dim pi_R C given |R| and lambda would do equally well
+     [PASS] F2  for codes with no fixed coordinate the binary profile is exactly the independent-set family of M_G   7914 (code, region) pairs
+     [PASS] F2b  VERIFIED: the FULL matroid rank function of M_H (over every subset, INCLUDING the ground set) determines the code uniquely -- distinct codes never share it   3287 subspaces of every dimension, 2 <= n <= 6, enumerated once each by canonical RREF (Galois numbers 5, 16, 67, 374, 2825)
+     [PASS] F2c  A BUG IN MY OWN FIRST TEST, recorded: I keyed on NONEMPTY PROPER subsets only, which omits r([n]) = n - dim C.  That produced a spurious collision between the zero code {00} and the repetition code {00,11} at n = 2, whose proper-subset ranks are both identically 1 while their full ranks are 2 and 1.  The mathematical claim was never in doubt; the key was incomplete   and this matters for the observer specification: O_0 alone does NOT give dim C, because a nonzero tensor with all indices at one site has price zero -- which is exactly why the brief requires dimension as a CLASS condition
+     [PASS] H  inf_q sup_m d_TV = 1 - 1/k, with the sup attained at the simplex vertices   k = 2..6: k=2: 1/2, k=3: 2/3, k=4: 3/4, k=5: 4/5, k=6: 5/6
+     [PASS] H(fixed M)  inf_q sup_{sum m = M} d_TV = (1 - 1/k)(1 - k/M), with uniform q optimal by symmetry over the k extreme points   36 (k,M) pairs, k = 2..5, M = k..k+8, exact rationals
+     [PASS] H(scope)  the two obstructions are kept distinct and the multiplicity rule is named explicitly
+--- cpResultE
+     [PASS] E'  dim C[R] = dim C - dim pi_{R^c} C, and hence I_dyn^C(R) = |R| - dim C + log2|pi_{R^c} C|, exactly   51000 (code, region) pairs over EVERY subset of coordinates, 2 <= n <= 9
+     [PASS] E'(consistency)  the two recovery formulas agree everywhere, so the lambda-term version and the complement version are the same statement in different coordinates   19760 (code, region) pairs
+     [PASS] E'(extremal)  on the connected extremiser the complement-projection identity reproduces I_dyn = r and 1, and the two codes differ in dim pi_{R^c} by exactly r-1   so the single sufficient complementary scalar may equally be taken on the complement
+     [PASS] E'(scope)  recovery therefore needs NO tensor information at all: code dimension plus one projected cardinality suffices.  Tensor geometry is NOT necessary for recovery, and the manuscript must not imply otherwise
+
+PASS: 32   FAIL: 0
