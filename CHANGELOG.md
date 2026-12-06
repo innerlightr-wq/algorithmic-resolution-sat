@@ -3,6 +3,75 @@
 All notable changes to this repository. Earlier releases predate this file; their
 content is recorded in `docs/VERSION_HISTORY.md` and in the release notes on GitHub.
 
+## [v0.4.1] — 2026-12-06 — Corrective release: manuscript version 1.1
+
+Documented corrective release. The `v0.4.0` tag, its commit
+`f40e652b4218302a7e745bf412893a2eaa36e4e7` and its assets are **unchanged**; nothing
+was moved, force-pushed, overwritten or deleted. No mathematical result of v0.4.0 was
+withdrawn, weakened or renumbered in substance.
+
+### Changed
+- Manuscript raised to **version 1.1** (17 pages, was 6). Ten bounded revisions:
+  1. Complete standalone proofs of the five main theorems. The sharp-ambiguity proof
+     now handles `|R| > n/2` explicitly, via the complementary projection and the
+     common connectivity identity `λ(R) = λ(Rᶜ)`, through a new antisymmetry
+     corollary.
+  2. New §2 *Formal setting* defining class, target, observer, observational
+     equivalence and fibre, ambiguity modulus, estimator and minimax error; a lemma
+     records that `O₀` and `O₁` induce the **same fibres** on a fixed-dimensional
+     class, so every statement about `O₁` there is a statement about the price family
+     alone.
+  3. `s ≥ 2` fixed in the construction (it is needed for minimum distance two) and
+     the coefficient field, characteristic `≠ 2`, specified throughout. The abstract
+     now says that the `r − 1` separation is for regions **inside the first block**
+     and that the general sharp value is `min(|R|, n−|R|) − 1`.
+  4. The marginal-price profile is given a rigorous proof, with the marginalisation
+     lemma `μ_R(T_C) = |C[Rᶜ]|·T_{π_R C}`, a self-contained proof of unique `F₂`
+     representability, and explicit placement, field and marginalisation assumptions.
+     It is now stated explicitly that the marginal-price profile is **not** part of
+     the full-tensor price family `O₀`: `O₀` is dual-blind, the profile is not.
+  5. In the Chebyshev-centre theorem, `a` and `b` are specified as the minimum and
+     maximum positive target values **on the observational fibre**; in the
+     total-variation theorem, `M ≥ k` is required and a matching lower bound is
+     supplied by symmetrisation of a convex objective.
+  6. The characteristic-two statement is qualified: `|C| = 2^dim C` vanishes in
+     characteristic two **precisely for positive-dimensional** codes, and the
+     Hadamard matrix is singular there, so neither the identity nor the equivalence
+     is available.
+  7. *"All claims are verified by exact scripts"* replaced by a three-way
+     §14 *Verification status* separating analytical proofs, finite computational
+     checks (with the actual ranges and counts), and Lean verification of selected
+     elementary statements.
+  8. AI-assistance disclosure now names **both** ChatGPT (OpenAI) and Claude
+     (Anthropic) with their respective contributions.
+  9. Direct citations added to the author's antecedent SAT paper, the ERV note, the
+     confluent cluster blind-spot paper and the prime-gap manuscript, and the
+     repository and verified release links added to the reproducibility section.
+  10. Bibliography completed with authors and publication information where
+      established; abstract shortened and split for readability.
+- Verification suite: **43 assertions** (was 32), run twice with byte-identical
+  output; `out/RUN1.txt`, `out/RUN2.txt` and `out/verification-logs/` regenerated.
+
+### Added
+- `extensions/observational-blindness-2026-12-06/code/cpRev.py` — 11 assertions
+  covering every statement proved for the first time in manuscript version 1.1:
+  the cut-rank identity evaluated from **actual** flattening ranks over `Q` together
+  with the visibility/mobility/boundary decomposition; the target-range lemma over
+  every code of `C_{2s,s}`; the coordinate-subspace extremisers for both `r ≤ s` and
+  `r > s`, with their `O₁` agreement and `O₂` separation; antisymmetry under
+  complementation; the local Fourier identity coefficientwise over `Q`; the
+  marginalisation lemma; matroid reconstruction from the circuit indicators; the
+  marginal-price profile equivalence with the `n = 1` counterexample; and the
+  fixed-`M` total-variation minimax with the vertex structure of `K_M`.
+
+### Removed
+- Dead helper `hadamard_gf2` in `extensions/.../code/lib.py`. It was never called by
+  any check script, so no published assertion depended on it, and its body was wrong:
+  it ignored both of its index arguments and did not compute a Hadamard transform.
+  Removed rather than repaired, since the local Fourier identity is only ever asserted
+  in characteristic `≠ 2`, where the correct `hadamard_all` applies. Recorded in the
+  correction ledger.
+
 ## [v0.4.0] — 2026-12-06 — Exact Observational Blind Spots and Dynamical Confinement
 
 ### Added

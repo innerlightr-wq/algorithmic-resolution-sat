@@ -1,0 +1,53 @@
+==============================================================================
+R0  the cut-rank identity and the decomposition, two ways
+==============================================================================
+==============================================================================
+R1  range of the target f_R on C_{2s,s}
+==============================================================================
+
+==============================================================================
+R2  the coordinate-subspace endpoint witnesses
+==============================================================================
+
+==============================================================================
+R3  the witnesses share O_1 and are separated by O_2
+==============================================================================
+
+==============================================================================
+R4  antisymmetry under complementation
+==============================================================================
+
+==============================================================================
+R5  the local Fourier identity over Q
+==============================================================================
+
+==============================================================================
+R6  marginalisation of an indicator tensor
+==============================================================================
+
+==============================================================================
+R7  matroid reconstruction over F_2
+==============================================================================
+
+==============================================================================
+R8  the marginal-price profile
+==============================================================================
+
+==============================================================================
+R9  TV minimax at fixed occurrence total M
+==============================================================================
+==============================================================================
+REV  additions proved for the first time in manuscript version 1.1
+==============================================================================
+   [PASS] R0  log2 of the ACTUAL R|R^c flattening rank over Q equals dim C - dim C[R] - dim C[R^c]; and |R| = d_vis + d_mob + lambda with I_dyn = d_vis + lambda = |R| - dim pi_R C + lambda   12264 (code,region) pairs over every subspace of F_2^n, 2 <= n <= 5
+   [PASS] R1  min and max of f_R over EVERY code of length 2s and dimension s are [0,r] for r <= s and [r-s,s] for r > s, of length min(|R|,n-|R|)   78 (s,R) cells, s = 1,2,3, all nonempty proper R
+   [PASS] R2  the explicit coordinate subspaces have dimension s and realise both endpoints, hence a gap of exactly min(|R|,n-|R|)   35 (s,r) pairs, 2 <= s <= 6, 1 <= r <= n-1
+   [PASS] R3  both witnesses are product tensors (every labeled cut rank 0) of equal dimension and cardinality, so O_1 agrees, while their labeled marginals differ, so O_2 separates   24 (s,r) pairs, 2 <= s <= 5, exhaustive over all labeled bipartitions
+   [PASS] R4  for every tested equal-dimension pair with equal lambda(R): the difference at R^c is MINUS the difference at R, and both obey the min(|R|,n-|R|) - lambda bound   616128 (code,code,region) triples with matching lambda; n = 4,5 exhaustive over code pairs, n = 6 a seeded sample of 4000 pairs per dimension
+   [PASS] R5  H^(x)n T_{C_s} = 2^s T_{D_s} coefficientwise over Q (every one of the 2^n coefficients), for s = 2,3,4   so the two indicator tensors are locally equivalent up to the nonzero scalar 2^s
+   [PASS] R6  mu_R(T_C) = |C[R^c]| . T_{pi_R C} exactly over Q, for EVERY subspace of F_2^n and EVERY nonempty region   12726 (code,region) pairs, 2 <= n <= 5
+   [PASS] R7  the circuit indicators of M_G span C^perp exactly, and (C^perp)^perp = C, so the independent-set family determines the code   462 subspaces, 2 <= n <= 5 (counts 5, 16, 67, 374)
+   [PASS] R8  for codes with NO FIXED COORDINATE: all marginal prices at R vanish  <=>  R is independent in M_G, with the prices evaluated from actual flattening ranks over Q   438 (code,region) pairs over 34 codes, 2 <= n <= 4
+   [PASS] R8b  necessity of the hypothesis: at n = 1 the codes {0} and F_2 have identically vanishing profiles but are distinct; {0} has a fixed coordinate
+   [PASS] R9  min_q max_{P_M} d_TV = (1-1/k)(1-k/M) at the uniform q; the maxima of K_M are the permutations of (M-k+1,1,...,1) and lie in P_M; no tested q != u attains the value   32 (k,M) cases, 2 <= k <= 5, k <= M <= k+7, exact rationals
+   -> all assertions in this block: PASS

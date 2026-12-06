@@ -172,16 +172,10 @@ def lam(C,R,n):
 def subsets_nonempty_proper(n):
     for m in range(1,(1<<n)-1):
         yield [i for i in range(n) if (m>>i)&1]
-def hadamard_gf2(T,n):
-    """local Hadamard over GF(2): H = [[1,1],[1,1]] there, so this is the char-2 analogue"""
-    out={}
-    for y in product((0,1),repeat=n):
-        c=0
-        for x,v in T.items():
-            c=(c+int(v))%2          # every sign is +1 in char 2
-        if c%2: out[y]=1
-    return out
-
+# NOTE (v0.4.1): a helper `hadamard_gf2` stood here.  It was dead code -- no check
+# script ever called it -- and its body was wrong (it ignored x and y, so it did not
+# compute a Hadamard transform at all).  Removed rather than fixed: the local Fourier
+# identity is only ever asserted in characteristic != 2, where `hadamard_all` applies.
 def hadamard_all(T,n):
     """apply H = [[1,1],[1,-1]] at every site, over Q"""
     out={}

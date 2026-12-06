@@ -122,10 +122,10 @@ See also [`docs/ADDENDUM_2026-10-27.md`](docs/ADDENDUM_2026-10-27.md), which
 corrects a coverage-matching labelling error in this README and in
 `docs/SOURCE_OF_TRUTH.md` without editing the frozen reports.
 
-### `observational-blindness-2026-12-06/` (release v0.4.0)
+### `observational-blindness-2026-12-06/` (releases v0.4.0, v0.4.1)
 
 Paper: *Exact Observational Blind Spots and the Limits of Constraint-Based
-Predictability in Boolean Solution Spaces*
+Predictability in Boolean Solution Spaces*, version 1.1
 ([`manuscript/main.pdf`](extensions/observational-blindness-2026-12-06/manuscript/main.pdf)).
 
 For a binary linear code `C` the indicator tensor `T_C` is a CSS stabiliser state, and
@@ -153,7 +153,17 @@ coordinate region `R`, under uniformly proposed increments supported in `R`.
   tensor information at all**, `I_dyn(R) = |R| − dim C + log₂|π_{Rᶜ} C|`. Tensor
   geometry is therefore **not** necessary for recovery.
 - A scoped representation-dependent obstruction: for a multiplicity-sensitive
-  clause-selection rule the minimax total-variation error is exactly `1 − 1/k`.
+  clause-selection rule with occurrence total `M ≥ k` the minimax total-variation
+  error is exactly `(1 − 1/k)(1 − k/M)`, with supremum `1 − 1/k`.
+
+**v0.4.1 (corrective release).** Manuscript version 1.1 adds complete standalone
+proofs of the five main theorems — including the `|R| > n/2` case, via the
+complementary projection and the common connectivity identity `λ(R) = λ(Rᶜ)` — a
+formal setting section, the `s ≥ 2` and characteristic-`≠ 2` qualifications, a
+rigorous proof and explicit assumptions for the marginal-price profile, accurate
+three-way verification language, a dual ChatGPT/Claude assistance disclosure, and
+citations to the antecedent work. The suite grows from 32 to **43 assertions**.
+**No v0.4.0 result was withdrawn or weakened, and the v0.4.0 tag is unchanged.**
 
 **Scope, stated plainly.** No flaw in the external tensor paper is claimed or implied.
 Two pre-registered solver-prediction experiments **did not** demonstrate held-out

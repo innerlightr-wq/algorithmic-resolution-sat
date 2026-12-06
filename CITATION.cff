@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-0190-9143"
     affiliation: "Independent Researcher"
 date-released: 2026-12-06
-version: "0.4.0"
+version: "0.4.1"
 repository-code: "https://github.com/innerlightr-wq/algorithmic-resolution-sat"
 license: Apache-2.0
 abstract: >-
@@ -92,6 +92,32 @@ references:
     title: "Super-resolution of near-colliding point sources"
     url: "https://arxiv.org/abs/1904.09186"
     notes: "Established minimax rate SRF^{2p-1} eps for JOINT cluster recovery -- a DIFFERENT exponent from the single-direction linearised rate; the two are not identified."
+  # --- added for v0.4.1 (cited in manuscript version 1.1) ---
+  - type: article
+    title: "Confluent Interpolation and Cluster Blind Spots in Finite-Window Weil Detectors"
+    authors:
+      - family-names: "De Jesus"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    doi: "10.5281/zenodo.23643690"
+    notes: "Contrast case: an ill-conditioning blind spot with vanishing exact ambiguity modulus, deliberately NOT identified with the invariance mechanism of this extension."
+  - type: article
+    title: "Projection-Induced Coherence in Prime Gap Statistics: Baseline Geometry, Operator Alignment, and Residual Structure"
+    authors:
+      - family-names: "De Jesus"
+        given-names: "Elias"
+        orcid: "https://orcid.org/0009-0007-0190-9143"
+    year: 2026
+    notes: "Unpublished manuscript, January 2026; no DOI assigned. Contrast case: an operator-dependent residual, i.e. a conditioning phenomenon, not a vanishing of identifiability."
+  - type: article
+    title: "Uniquely representable combinatorial geometries"
+    authors:
+      - family-names: "Brylawski"
+        given-names: "Thomas H."
+      - family-names: "Lucas"
+        given-names: "Dean"
+    notes: "Unique F_2-representability of binary matroids. The manuscript gives a self-contained proof (Lemma 9.5) rather than relying on this attribution."
 preferred-citation:
   type: article
   title: "Algorithmic Resolution and Solver-Dependent Observational Geometry in SAT Solution Spaces"
@@ -102,7 +128,9 @@ preferred-citation:
       affiliation: "Independent Researcher"
   year: 2026
   # No DOI yet -- to be added after Zenodo deposition of this repository.
-  # v0.4.0 adds extensions/observational-blindness-2026-12-06/ (new manuscript:
+  # v0.4.0 added extensions/observational-blindness-2026-12-06/ (new manuscript:
   # "Exact Observational Blind Spots and the Limits of Constraint-Based
-  # Predictability in Boolean Solution Spaces", version 1.0).
+  # Predictability in Boolean Solution Spaces", version 1.0);
+  # v0.4.1 is a corrective release carrying manuscript version 1.1.
+  # The v0.4.0 tag is unchanged.
   # The antecedent paper and the ERV note have their own DOIs; see "references".

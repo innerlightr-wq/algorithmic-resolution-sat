@@ -3,7 +3,7 @@
 set -e
 PY=${1:-python3}
 R=$(date +%Y%m%d-%H%M%S); mkdir -p "out/$R"; echo "$R" > out/RUNID
-for f in cpAB cpCD cpEFH cpResultE; do
+for f in cpAB cpCD cpEFH cpResultE cpRev; do
   echo "--- $f"
   "$PY" "code/$f.py" > "out/$R/$f.log" 2>&1
   grep -E "\[(PASS|FAIL)\]" "out/$R/$f.log" | sed 's/^/  /'

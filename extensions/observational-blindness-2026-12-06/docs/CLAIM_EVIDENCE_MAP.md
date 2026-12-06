@@ -1,6 +1,13 @@
 # Claim–evidence map
 
-Runs `20261206-164637` / `20261206-164726`: **32 assertions, 32 PASS, 0 FAIL**, byte-identical.
+> **v0.4.1 status.** The table below is the v0.4.0 map and remains accurate for the
+> 32 assertions it covers; those four logs are byte-identical in v0.4.1. The suite is
+> now **43 assertions, 43 PASS, 0 FAIL**, byte-identical across two runs. The 11
+> additional assertions, which cover every statement proved for the first time in
+> manuscript version 1.1, are mapped in the addendum at the end of this file.
+
+Original v0.4.0 runs `20261206-164637` / `20261206-164726`: **32 assertions, 32 PASS,
+0 FAIL**, byte-identical.
 
 | claim | evidence | mathematical status |
 |---|---|---|
@@ -82,3 +89,23 @@ ingredients named, and the negative experiments stated.
 
 **12. Is the candidate v0.4.0 release justified?** **Yes, as a reproducible
 methods-and-limits release.** See `RELEASE_DECISION.md`.
+
+## Addendum — v0.4.1 (`code/cpRev.py`, 11 assertions)
+
+Manuscript numbering is that of version 1.1.
+
+| claim | evidence | mathematical status |
+|---|---|---|
+| Prop 4.2 cut-rank identity, against the **actual** flattening rank over `Q`; and the decomposition `\|R\| = d_vis + d_mob + λ` with `I_dyn = d_vis + λ` | `cpRev` R0 — 12 264 (code, region) pairs over every subspace of `F_2^n`, `n ≤ 5` | **proved** in the text; classical identity, finite check only |
+| Lemma 7.3, the range of `f_R` on `C_{2s,s}` | `cpRev` R1 — every code of `C_{2s,s}` for `s ≤ 3`; R2 — the four coordinate-subspace witnesses, `2 ≤ s ≤ 6` | **proved** in the text |
+| Thm 7.4, `O_1` attainment: the witnesses are product tensors (all labelled cut ranks 0), equal `dim` and cardinality, differing labelled marginals | `cpRev` R3 — `2 ≤ s ≤ 5`, exhaustive over all labelled bipartitions | **proved** in the text |
+| Cor 7.2, antisymmetry under complementation, with the `min − λ` bound | `cpRev` R4 — 616 128 triples; `n = 4,5` exhaustive over code pairs, `n = 6` a seeded sample | **proved** in the text |
+| Thm 6.2(vii), `H^{⊗n} T_{C_s} = 2^s T_{D_s}` | `cpRev` R5 — coefficientwise over `Q`, every one of the `2^n` coefficients, `s = 2,3,4` | **proved** in the text; classical |
+| Lemma 9.4, `μ_R(T_C) = \|C[Rᶜ]\| · T_{π_R C}` | `cpRev` R6 — 12 726 (code, region) pairs over every subspace, `n ≤ 5` | **proved** in the text |
+| Lemma 9.5, `C⊥` is spanned by the circuit indicators of `M_G`, and `(C⊥)⊥ = C` | `cpRev` R7 — all 462 subspaces, `n ≤ 5` | **proved** in the text; classical (unique `F_2` representability) |
+| Prop 9.6, marginal prices at `R` all vanish ⟺ `R` independent in `M_G`, for codes with no fixed coordinate | `cpRev` R8 — 438 pairs over the 34 fixed-coordinate-free codes, `n ≤ 4`, with the vanishing condition read off **actual** flattening ranks over `Q` | **proved** in the text |
+| Prop 9.6, necessity of the no-fixed-coordinate hypothesis | `cpRev` R8b — the `n = 1` counterexample `{0}` vs `F_2` | **proved** in the text |
+| Thm 10.1(a), `(1−1/k)(1−k/M)` with uniform `q` optimal and the vertex structure of `K_M` | `cpRev` R9 — 32 `(k,M)` cases, exact rationals | **proved** in the text |
+
+Nothing in the addendum is a proof of a general statement; each row is a finite exact
+confirmation of a statement proved analytically in the manuscript.

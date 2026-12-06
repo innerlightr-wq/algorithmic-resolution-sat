@@ -14,52 +14,57 @@
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator*{\argmin}{arg\,min}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Idyn}{I_{\mathrm{dyn}}}
 \newcommand{\dvis}{d_{\mathrm{vis}}}
 \newcommand{\dmob}{d_{\mathrm{mob}}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\one}{\mathbf 1}
+\emergencystretch=1.5em
 
 \title{Exact Observational Blind Spots and the Limits of\\
 Constraint-Based Predictability in Boolean Solution Spaces}
-\author{Elias De Jes\'us\\\small ORCID 0009-0007-0190-9143}
-\date{6 December 2026}
+\author{Elias De Jes\'us\\\small Independent Researcher\\\small ORCID 0009-0007-0190-9143}
+\date{Version 1.1, 6 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For a binary linear code $C\subseteq\F_2^n$ the indicator tensor
-$T_C=\sum_{x\in C}\bigotimes_i e_{x_i}$ is, up to normalisation, a CSS stabiliser
-state, and the transversal Hadamard is a local Clifford operation carrying $T_C$ to
-$T_{C^\perp}$. \emph{This local Fourier/Clifford equivalence is established, and the
-invariance of entanglement-type invariants under local Clifford equivalence is
-classical}; so is the identification of labelled cut ranks with trellis state
-complexity and with the matroid connectivity function. Our contribution is the sharp
-specialisation of these facts to a \emph{dynamical} target. Let
-$\Idyn^C(R)=\rank(H_R)$ be the exact confinement information of a transition
-mechanism restricted to a coordinate region $R$, under uniform proposals over
-increments supported in $R$. We exhibit, for every $s\ge 2$, a pair of
-\emph{connected}, equal-dimensional, mutually dual codes on $n=2s$ coordinates with
-uniform coordinate marginals, primal and dual minimum distance two, no fixed and no
-completely free coordinate, that are Hamming-isometric and agree on every compatible
-spectral price at every labelled placement and on every labelled flattening rank,
-yet whose region confinement differs by $r-1$ on an $r$-coordinate region. We prove
-the matching upper bound
-$|\Idyn^C(R)-\Idyn^{C^\perp}(R)|\le\min(|R|,n-|R|)-\lambda(R)$, and we compute the
-ambiguity modulus exactly for four explicitly separated observers: it is
-$\min(|R|,n-|R|)$ when coordinate marginals are unlabelled and
-$\min(|R|,n-|R|)-1$ once they are labelled, with no connectedness hypothesis needed
-in the latter case. By the Chebyshev-centre identity the minimax estimation error is
-half of this. Identifiability is restored by one further scalar, the projected
-solution cardinality, via $\Idyn(R)=|R|-\log_2|\pi_RC|+\lambda(R)$; and by
-rank--nullity also via $\Idyn(R)=|R|-\dim C+\log_2|\pi_{R^c}C|$, which uses no tensor
-information at all, so we do \emph{not} claim that tensor geometry is necessary for
-recovery. A separate and
-complementary obstruction concerns representation rather than invariance: for a
-multiplicity-sensitive clause-selection rule the minimax total-variation error is
-exactly $1-1/k$. \emph{Two previously reported solver-prediction experiments did not
-demonstrate held-out improvement, and we do not claim any.} We claim no flaw in the
-external tensor theorem, no new general tensor invariant, no SAT algorithm, and no
+For a binary linear code $C\subseteq\F_2^n$ and a coefficient field of
+characteristic $\ne2$, the indicator tensor $T_C=\sum_{x\in C}\bigotimes_ie_{x_i}$
+is up to normalisation a CSS stabiliser state, and the transversal Hadamard carries
+$T_C$ to $T_{C^\perp}$. \emph{This local Fourier/Clifford equivalence is
+established, and the invariance of entanglement-type invariants under local Clifford
+equivalence is classical}; so is the identification of labelled cut ranks with
+trellis state complexity and with matroid connectivity. Our contribution is a sharp
+specialisation of these facts to a \emph{dynamical} target:
+$\Idyn^C(R)=\rank(H_R)$, the confinement information of a transition mechanism
+restricted to a coordinate region $R$ under uniform proposals over increments
+supported in $R$.
+
+For every $s\ge2$ we exhibit mutually dual, equal-dimensional, \emph{connected}
+codes $C_s$ and $D_s=C_s^\perp$ on $n=2s$ coordinates --- with uniform coordinate
+marginals, primal and dual minimum distance two, and no fixed and no completely free
+coordinate --- that are Hamming-isometric and agree on every compatible spectral
+price at every labelled placement and on every labelled flattening rank, yet whose
+confinement differs by exactly $r-1$ on any $r$-coordinate region taken
+\emph{inside the first block}. We prove the matching upper bound
+$|\Idyn^C(R)-\Idyn^{C^\perp}(R)|\le\min(|R|,n-|R|)-\lambda(R)$ and compute the
+ambiguity modulus exactly for four separated observers on the class of codes of
+length $2s$ and dimension $s$: it is $\min(|R|,n-|R|)$ when coordinate marginals are
+unlabelled and $\min(|R|,n-|R|)-1$ once they are labelled, the second value needing
+no connectedness hypothesis. By the Chebyshev-centre identity the minimax estimation
+error is half of this. Identifiability is restored by one scalar,
+$\Idyn(R)=|R|-\dim C+\log_2|\pi_{R^c}C|$, which uses no tensor information at all,
+so we do \emph{not} claim that tensor geometry is necessary for recovery. A separate
+obstruction concerns representation rather than invariance: for a
+multiplicity-sensitive clause-selection rule with occurrence total $M\ge k$ the
+minimax total-variation error is exactly $(1-1/k)(1-k/M)$, with supremum $1-1/k$.
+\emph{Two previously reported solver-prediction experiments did not demonstrate
+held-out improvement, and we do not claim any.} We claim no flaw in the external
+tensor theorem, no new general tensor invariant, no SAT algorithm, and no
 complexity-class result.
 \end{abstract}
 
@@ -67,232 +72,895 @@ complexity-class result.
 Constraints determine which states are admissible; an observable may preserve much of
 that constraint geometry while concealing exactly what is needed to determine how far
 a mechanism can move. This paper makes that statement precise for binary linear
-constraint systems and a specified transition model, and it quantifies the resulting
+constraint systems and one specified transition model, and quantifies the resulting
 limitation exactly.
 
-Three things are classical and are used as such throughout. First, the local
-Fourier identity $H^{\otimes n}T_C=|C|\,T_{C^\perp}$ over fields of characteristic
-$\ne 2$; in stabiliser language the transversal Hadamard is a local Clifford
-operation, and local-Clifford-equivalent stabiliser states share their
-entanglement-type invariants. Second, $\log_2\rank(T_C^{R\mid R^c})
-=\dim C-\dim C[R]-\dim C[R^c]$, the minimal-trellis state complexity, which equals
-the connectivity function $\lambda(R)$ of the parity-check matroid. Third, the
-optimal-recovery identity that the minimax error of a scalar target equals half the
-diameter of its values on an observational fibre.
+Three things are classical and are used as such throughout. First, the local Fourier
+identity $H^{\otimes n}T_C=|C|\,T_{C^\perp}$ over fields of characteristic $\ne2$; in
+stabiliser language the transversal Hadamard is a local Clifford operation, and
+local-Clifford-equivalent stabiliser states share their entanglement-type invariants
+\cite{lcmatroids,homological,lcinvariants}. Second,
+$\log_2\rank(T_C^{R\mid R^c})=\dim C-\dim C[R]-\dim C[R^c]$, the minimal-trellis state
+complexity, which equals the connectivity function $\lambda(R)$ of the parity-check
+matroid \cite{kashyap}. Third, the optimal-recovery identity that the minimax error of
+a scalar target equals half the diameter of its values on an observational fibre
+\cite{funcobs}.
+
+Everything new here is the \emph{combination}: an exactly vanishing identifiability
+for a dynamical target, with the ambiguity modulus computed to the bit for four
+nested observers, and an explicit extremal pair that survives every invariant the
+tensor side can supply. The present work extends the author's SAT programme
+\cite{sat2026,erv2026}, where the separation between an intrinsic solution space and
+an algorithm's observed subset was introduced; the analogous phenomena in two other
+settings --- confluent cluster blindness in finite-window detectors
+\cite{clusterblind} and operator-aligned residual coherence in prime-gap statistics
+\cite{primegap} --- are contrasted with, and deliberately \emph{not} identified with,
+the mechanism studied here (Section~\ref{sec:relation}).
+
+\section{Formal setting}\label{sec:formal}
+\begin{definition}[Class, target, observer]\label{def:setting}
+A \emph{class} is a finite set $\mathcal C$ of objects. A \emph{target} is a function
+$f:\mathcal C\to\mathbb R$. An \emph{observer} is a function $O:\mathcal C\to\mathcal V$
+into an arbitrary value set $\mathcal V$; no topology, measurability or continuity is
+assumed. Objects $C,D$ are \emph{observationally equivalent} for $O$, written
+$C\sim_OD$, if $O(C)=O(D)$; the \emph{observational fibre} of $C$ is
+$[C]_O=O^{-1}(O(C))$. The fibres partition $\mathcal C$.
+\end{definition}
+
+\begin{definition}[Ambiguity modulus]\label{def:modulus}
+The \emph{exact ambiguity modulus} of $f$ with respect to $O$ is
+\[
+\omega_{f,O}(0)\;=\;\max_{C\in\mathcal C}\ \diam f\bigl([C]_O\bigr)
+\;=\;\max\bigl\{\,|f(C)-f(D)|\ :\ C,D\in\mathcal C,\ O(C)=O(D)\,\bigr\}.
+\]
+If $\mathcal V$ carries a metric $d_{\mathcal V}$ one puts more generally
+$\omega_{f,O}(\delta)=\sup\{|f(C)-f(D)|:d_{\mathcal V}(O(C),O(D))\le\delta\}$; only
+$\delta=0$ is used below. Note $\omega_{f,O}(0)=0$ if and only if $f=g\circ O$ for
+some $g:\mathcal V\to\mathbb R$, i.e.\ exactly when $f$ is \emph{identifiable} from
+$O$.
+\end{definition}
+
+\begin{definition}[Estimators and minimax error]\label{def:minimax}
+An \emph{estimator} is any function $\hat f:\mathcal V\to\mathbb R$. Its worst-case
+error is $\mathcal E(\hat f)=\max_{C\in\mathcal C}|\hat f(O(C))-f(C)|$, and the
+\emph{minimax error} is $E^*(f,O)=\inf_{\hat f}\mathcal E(\hat f)$. We write
+$E^*_{\mathbb Z}$ for the same quantity with $\hat f$ restricted to
+$\mathbb Z$-valued estimators, and, for a strictly positive target $g$, the
+\emph{multiplicative} minimax factor
+\[
+E^*_\times(g,O)\;=\;\inf_{\hat g:\mathcal V\to\mathbb R_{>0}}\ \max_{C\in\mathcal C}\
+\max\Bigl(\frac{\hat g(O(C))}{g(C)},\,\frac{g(C)}{\hat g(O(C))}\Bigr).
+\]
+\end{definition}
+
+If $f$ is not identifiable the estimator is only penalised through the fibres, and
+$E^*$ is determined by $\omega_{f,O}(0)$ alone; this is Theorem~\ref{thm:C} below.
+
+\paragraph{The four observers.}
+Throughout, codes are $\F_2$-linear and indicator tensors are formed over a fixed
+coefficient field $\mathbb F$ with $\operatorname{char}\mathbb F\ne2$ (we take
+$\mathbb F=\mathbb Q$ in all computations). We separate four observers and never pool
+them:
+\begin{itemize}\itemsep1pt
+\item $O_0$: the complete Euclidean price family of $T_C$, i.e.\ $H(T_C;x)$ at every
+labelled placement $x$ of the $n$ coordinates, in the sense of \cite{oai2026};
+\item $O_1=O_0$ together with $\dim C$ and $|C|$;
+\item $O_2=O_1$ together with every \emph{labelled} one-coordinate marginal
+$\bigl(\#\{c\in C:c_i=1\}\bigr)_{i=1}^n$;
+\item $O_3=O_2$ together with the complete Hamming-distance distribution of $C$, its
+covering radius in $\F_2^n$, and the number of connected components of the
+$r$-Hamming graph on $C$ for every threshold $r$.
+\end{itemize}
+Thus $O_0\preceq O_1\preceq O_2\preceq O_3$ in information, and fibres are nested in
+the reverse order.
+
+\begin{lemma}[$O_0$ and $O_1$ have identical fibres on a fixed-dimensional class]
+\label{lem:O0O1}
+Let $\mathcal C_{n,k}$ denote the class of binary linear codes of length $n$ and
+dimension $k$. For $C,D\in\mathcal C_{n,k}$ one has $O_0(C)=O_0(D)$ if and only if
+$O_1(C)=O_1(D)$. Consequently $\omega_{f,O_0}(0)=\omega_{f,O_1}(0)$ on
+$\mathcal C_{n,k}$ for every target $f$.
+\end{lemma}
+\begin{proof}
+$O_1$ refines $O_0$ by the two scalars $\dim C$ and $|C|=2^{\dim C}$, which are
+constant equal to $k$ and $2^k$ on $\mathcal C_{n,k}$. Hence the two observers differ
+by a constant and induce the same partition.
+\end{proof}
+Lemma~\ref{lem:O0O1} is the reason all statements below are phrased for $O_1$: on the
+class we use they are statements about the price family alone. Outside a
+fixed-dimensional class the lemma fails, because $O_0$ does not determine $\dim C$
+(Remark~\ref{rem:ground}).
 
 \section{Static constraints versus transition mechanisms}
-Fix $C=\ker H\subseteq\F_2^n$. A transition $x\mapsto x+v$ preserves $C$ iff $Hv=0$.
-If the mechanism may modify only coordinates in $R$ the admissible increments form
-the shortened code $C[R]=\{v\in C:\supp(v)\subseteq R\}\cong\ker H_R$, so
-$\dim C[R]=|R|-\rank(H_R)$. Under uniform proposals over all $2^{|R|}$ increments
-supported in $R$ the surviving mass is $2^{-\rank(H_R)}$, whence
+Fix $C=\ker H\subseteq\F_2^n$ with $H$ a parity-check matrix. A transition
+$x\mapsto x+v$ preserves $C$ iff $Hv=0$. If the mechanism may modify only coordinates
+in a region $R\subseteq[n]$, the admissible increments form the shortened code
+$C[R]=\{v\in C:\supp(v)\subseteq R\}\cong\ker H_R$, where $H_R$ is the column
+submatrix of $H$ on $R$; hence $\dim C[R]=|R|-\rank(H_R)$. Under uniform proposals
+over all $2^{|R|}$ increments supported in $R$ the surviving mass is
+$2^{-\rank(H_R)}$, whence
 \begin{equation}\label{eq:idyn}
 \Idyn^C(R)\;=\;\rank(H_R)\;=\;|R|-\dim C[R].
 \end{equation}
-All statements below are conditional on this mechanism.
+This is the \emph{confinement information} of the region. All dynamical statements
+below are conditional on this mechanism; no claim is made about any other proposal
+law. The target studied throughout is
+\[
+f_R:\mathcal C\to\mathbb Z_{\ge0},\qquad f_R(C)=\Idyn^C(R),
+\]
+and its exponential form $g_R(C)=2^{|R|-\Idyn^C(R)}=|C[R]|\ge1$, the number of
+admissible increments.
 
 \section{Indicator tensors and local-equivalence invariance}
-\begin{proposition}\label{prop:scope}
-Over characteristic $\ne2$, $T_C$ and $T_{C^\perp}$ are locally equivalent up to a
-nonzero scalar. Consequently every point of the asymptotic spectrum, every compatible
-Euclidean price at every placement, and every labelled flattening rank take equal
-values on $C$ and $C^\perp$. In characteristic two the argument fails: the Hadamard
-matrix has rank one and $|C|=0$.
-\end{proposition}
-\begin{proposition}\label{prop:cut}
-Place every coordinate of $R$ at a site $a$ and every coordinate of $R^c$ at $b$ with
-$\lVert a-b\rVert=1$. Then $H(T_C;z_{R\mid R^c})=\log_2\rank(T_C^{R\mid R^c})$.
+\begin{proposition}[Scope of the invariance]\label{prop:scope}
+Let $\mathbb F$ be a field and $C\subseteq\F_2^n$ a binary linear code, and set
+$T_C=\sum_{x\in C}\bigotimes_ie_{x_i}\in(\mathbb F^2)^{\otimes n}$.
+\begin{enumerate}\itemsep1pt
+\item[(a)] If $\operatorname{char}\mathbb F\ne2$ then $H^{\otimes n}T_C=|C|\,T_{C^\perp}$
+with $H=\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$ and
+$|C|=2^{\dim C}\ne0$ in $\mathbb F$. Hence $T_C$ and $T_{C^\perp}$ are locally
+equivalent up to a nonzero scalar, and every point of the asymptotic spectrum, every
+compatible Euclidean price at every labelled placement, and every labelled flattening
+rank take equal values on $C$ and on $C^\perp$.
+\item[(b)] If $\operatorname{char}\mathbb F=2$ the argument is unavailable on two
+counts. The matrix $H$ becomes $\begin{psmallmatrix}1&1\\1&1\end{psmallmatrix}$, which
+has rank one and is not invertible, so $H^{\otimes n}$ is not a local equivalence; and
+the scalar $|C|=2^{\dim C}$ \emph{vanishes precisely for the positive-dimensional
+codes}, i.e.\ whenever $\dim C\ge1$. (For the zero code $\dim C=0$ the scalar is $1$
+and the identity reads $H^{\otimes n}e_0^{\otimes n}=T_{\F_2^n}$, which is true but
+still not an equivalence, $H$ being singular.) Nothing in this paper is asserted in
+characteristic two.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Theorem 1.1(2) of the external source permits grouping the indices at each site, so
-the placed tensor is a two-party tensor, i.e.\ a matrix. Over any field a rank-$k$
-matrix and the padded $k\times k$ identity are carried to one another by invertible
-row and column operations, hence are mutually locally restrictable, so every
-normalised spectral point agrees on them; and $H(\Delta_{\{a,b\}}(k))=W(\{a,b\})
-\log_2 k=\log_2 k$ since the mean width of a segment is its length. If coincident
-placements are disallowed, the transport estimate $|H(T;x)-H(T;y)|\le\sum_i
-d(x_i,y_i)\log_2 q_i$ recovers the value in the limit of placements concentrating at
-$a$ and $b$.
+(a) For $y\in\F_2^n$ the $y$-coefficient of $H^{\otimes n}T_C$ is
+$\sum_{x\in C}(-1)^{\langle x,y\rangle}$, which equals $|C|$ if $y\in C^\perp$ and
+$0$ otherwise, the character $x\mapsto(-1)^{\langle x,y\rangle}$ being a nontrivial
+homomorphism $C\to\{\pm1\}$ when $y\notin C^\perp$ and the sum of a nontrivial
+character over a group vanishing in any field in which $|C|$ is invertible. Since
+$\operatorname{char}\mathbb F\ne2$ and $|C|$ is a power of $2$, $|C|\ne0$ in
+$\mathbb F$. Local equivalence up to a nonzero scalar preserves every normalised
+spectral point and every flattening rank. (b) Both assertions are immediate.
 \end{proof}
-Hence the complete price family contains all labelled cut ranks, and an auxiliary rank
-observable is redundant. The limitation below is therefore a limitation of the price
-\emph{family}, not of one fixed-placement scalar.
+
+\begin{proposition}[Two-site reduction]\label{prop:cut}
+Place every coordinate of a nonempty proper $R$ at a site $a$ and every coordinate of
+$R^c$ at a site $b$ with $\lVert a-b\rVert=1$. Then
+$H(T_C;z_{R\mid R^c})=\log_2\rank\bigl(T_C^{R\mid R^c}\bigr)=\lambda(R)$, where
+\begin{equation}\label{eq:lambda}
+\lambda(R)\;=\;\dim C-\dim C[R]-\dim C[R^c]
+\end{equation}
+is the connectivity function of the matroid $M[H]$ of the columns of $H$; it satisfies
+$\lambda(R)=\lambda(R^c)$ and is self-dual, $\lambda_{M[H]}=\lambda_{M[H]^*}$.
+\end{proposition}
+\begin{proof}
+Theorem~1.1(2) of \cite{oai2026} permits grouping the indices at each site, so the
+placed tensor is a two-party tensor, i.e.\ a matrix. Over any field a rank-$k$ matrix
+and the padded $k\times k$ identity are carried to one another by invertible row and
+column operations, hence are mutually locally restrictable, so every normalised
+spectral point agrees on them; and $H(\Delta_{\{a,b\}}(k))=W(\{a,b\})\log_2k=\log_2k$,
+the mean width of a segment being its length. The identity
+$\log_2\rank(T_C^{R\mid R^c})=\dim C-\dim C[R]-\dim C[R^c]$ is the classical
+trellis state-complexity formula; and writing $r_H(S)=\rank(H_S)=|S|-\dim C[S]$ for
+the rank function of $M[H]$,
+\[
+\lambda_{M[H]}(R)=r_H(R)+r_H(R^c)-r_H([n])
+=|R|-\dim C[R]+|R^c|-\dim C[R^c]-(n-\dim C),
+\]
+which is \eqref{eq:lambda}; symmetry in $R\leftrightarrow R^c$ is manifest, and
+self-duality of the connectivity function is standard \cite{kashyap}. If coincident
+placements are disallowed, the transport estimate
+$|H(T;x)-H(T;y)|\le\sum_id(x_i,y_i)\log_2q_i$ of \cite[eq.~(2.2)]{oai2026} recovers
+the value in the limit of placements concentrating at $a$ and $b$.
+\end{proof}
+
+Hence the complete price family $O_0$ contains all labelled cut ranks, and an
+auxiliary rank observable is redundant. The limitation below is therefore a limitation
+of the price \emph{family}, not of one fixed-placement scalar.
+
+\begin{remark}\label{rem:ground}
+The rank function of $M[H]$ must be recorded on \emph{all} of $2^{[n]}$, including the
+ground set itself: $r_H([n])=n-\dim C$ is exactly the datum $O_0$ omits and $O_1$
+supplies. This is why Lemma~\ref{lem:O0O1} is restricted to a fixed-dimensional class.
+\end{remark}
 
 \section{Visibility, mobility and boundary coupling}
-With $\dvis(R)=\dim C^\perp[R]$ and $\dmob(R)=\dim C[R]$ one has
-$(\pi_RC)^\perp=C^\perp[R]$ and therefore
+With $\dvis(R)=\dim C^\perp[R]$ and $\dmob(R)=\dim C[R]$, shortening--puncturing
+duality $(\pi_RC)^\perp=C^\perp[R]$ inside $\F_2^R$ gives
+$\dim\pi_RC=|R|-\dvis(R)$, and therefore
 \begin{equation}\label{eq:decomp}
 |R|\;=\;\dvis(R)+\dmob(R)+\lambda(R),\qquad
-\Idyn^C(R)=\dvis(R)+\lambda(R).
+\Idyn^C(R)=\dvis(R)+\lambda(R)=|R|-\dim\pi_RC+\lambda(R).
 \end{equation}
-Duality exchanges the first two terms and fixes the third, since $\lambda$ is
-self-dual. The price and the cut rank are the dual-blind part of the structure; the
-pair $(\dvis,\dmob)$ is the dual-sensitive part.
+Indeed $\dim\pi_RC=\dim C-\dim C[R^c]$ by rank--nullity, so
+$|R|-\dvis-\dmob=\dim\pi_RC-\dim C[R]=\dim C-\dim C[R^c]-\dim C[R]=\lambda(R)$.
+Duality exchanges the first two terms of \eqref{eq:decomp} and fixes the third. The
+price and the cut rank are the dual-blind part of the structure; the pair
+$(\dvis,\dmob)$ is the dual-sensitive part.
 
 \section{A connected extremal construction}
-\begin{definition}
-For $s\ge2$ put $n=2s$ and
+\begin{definition}\label{def:CsDs}
+Fix an integer $s\ge2$, put $n=2s$, index coordinates $1,\dots,s$ as the \emph{first
+block} and $s+1,\dots,2s$ as the \emph{second block}, write $\one_s=(1,\dots,1)$, and
+set
 \[
-C_s=\Bigl\{\bigl((\textstyle\bigoplus_i u_i)\mathbf 1_s,\,u\bigr):u\in\F_2^s\Bigr\},
+C_s=\Bigl\{\bigl((\textstyle\bigoplus_iu_i)\one_s,\,u\bigr):u\in\F_2^s\Bigr\},
 \qquad
-D_s=\Bigl\{\bigl(v,\,(\textstyle\bigoplus_i v_i)\mathbf 1_s\bigr):v\in\F_2^s\Bigr\}.
+D_s=\Bigl\{\bigl(v,\,(\textstyle\bigoplus_iv_i)\one_s\bigr):v\in\F_2^s\Bigr\}
+\;\subseteq\;\F_2^{2s}.
 \]
+Indicator tensors are taken over a field of characteristic $\ne2$ as in
+Proposition~\ref{prop:scope}.
 \end{definition}
+
 \begin{theorem}[Exact connected tensor blindness]\label{thm:A}
-$D_s=C_s^\perp$; both have dimension $s$ and $2^s$ codewords; every coordinate has
-uniform marginal; primal and dual minimum distances equal two; neither has a fixed or
-a completely free coordinate; block exchange is a Hamming isometry; the indicator
-tensors are locally Fourier equivalent, so all compatible spectral prices coincide at
-every labelled placement and every labelled flattening rank agrees; and both binary
-matroids are connected. Nevertheless, for $R$ consisting of $r$ coordinates of the
-first block,
+Let $s\ge2$, $n=2s$ and $C_s,D_s$ as in Definition~\ref{def:CsDs}. Then
+\begin{enumerate}\itemsep1pt
+\item[(i)] $\dim C_s=\dim D_s=s$ and $|C_s|=|D_s|=2^s$;
+\item[(ii)] $D_s=C_s^\perp$;
+\item[(iii)] every coordinate of $C_s$ and of $D_s$ has uniform marginal, namely
+$2^{s-1}$ codewords with a $1$;
+\item[(iv)] $d(C_s)=d(D_s)=2$, so the primal and dual minimum distances both equal
+two;
+\item[(v)] neither code has a fixed coordinate ($e_i\notin C^\perp$) nor a completely
+free coordinate ($e_i\notin C$);
+\item[(vi)] the block exchange $\sigma(x\mid y)=(y\mid x)$ is a coordinate
+permutation carrying $C_s$ onto $D_s$, hence a Hamming isometry; consequently the two
+codes have the same weight and distance distributions, the same covering radius, and
+the same number of components of the $r$-Hamming graph for every $r$;
+\item[(vii)] $H^{\otimes n}T_{C_s}=2^sT_{D_s}$, so all compatible spectral prices
+coincide at every labelled placement and every labelled flattening rank agrees;
+\item[(viii)] both binary matroids are connected, i.e.\ $\lambda(S)\ge1$ for every
+nonempty proper $S\subseteq[n]$;
+\item[(ix)] for $R$ consisting of any $r$ coordinates of the first block,
+$1\le r\le s$,
 \[
-\Idyn^{C_s}(R)=r,\qquad \Idyn^{D_s}(R)=1,
+\Idyn^{C_s}(R)=r,\qquad \Idyn^{D_s}(R)=1,\qquad
+|C_s[R]|=1,\qquad |D_s[R]|=2^{r-1},
 \]
-so the admissible increment counts are $1$ and $2^{r-1}$.
+so the confinement information differs by exactly $r-1$ and the admissible increment
+counts by the factor $2^{r-1}$.
+\end{enumerate}
+In particular $O_3(C_s)=O_3(D_s)$ while $f_R(C_s)-f_R(D_s)=r-1$.
 \end{theorem}
-\begin{proof}[Connectedness, in one line]
-$C_s$ has the systematic generator $G=[\,J\mid I_s\,]$ with $J$ the all-ones matrix,
-hence parity check $H=[\,I_s\mid J\,]$ because $GH^{\mathsf T}=J+J=0$. For a binary
-matroid represented as $M[\,I\mid A\,]$, connectedness is equivalent to connectedness
-of the fundamental bipartite graph of $A$; here $A=J$, so that graph is $K_{s,s}$,
-which is connected. Self-duality of $\lambda$ transfers the conclusion to $D_s$.
+
+\begin{proof}
+(i) The maps $u\mapsto((\oplus u)\one_s,u)$ and $v\mapsto(v,(\oplus v)\one_s)$ are
+injective $\F_2$-linear maps $\F_2^s\to\F_2^{2s}$, injectivity being visible on the
+second and first block respectively.
+
+(ii) Bases are $g_j=(\one_s\mid e_j)$ for $C_s$ and $h_k=(e_k\mid\one_s)$ for $D_s$,
+$1\le j,k\le s$. Then
+$\langle g_j,h_k\rangle=\langle\one_s,e_k\rangle+\langle e_j,\one_s\rangle=1+1=0$ in
+$\F_2$, so $D_s\subseteq C_s^\perp$; and $\dim C_s^\perp=2s-s=s=\dim D_s$ by (i),
+whence equality.
+
+(iii) For $i$ in the second block the $i$-th coordinate of
+$((\oplus u)\one_s,u)$ is $u_{i-s}$, which equals $1$ for exactly $2^{s-1}$ of the
+$2^s$ parameters $u$. For $i$ in the first block it is $\oplus_ju_j$, and the parity
+map $\F_2^s\to\F_2$ is a surjective homomorphism, so again exactly $2^{s-1}$
+parameters give $1$. The same holds for $D_s$ by (vi).
+
+(iv) The weight of $((\oplus u)\one_s,u)$ is $s\cdot[\oplus u=1]+\mathrm{wt}(u)$. A
+nonzero codeword has $u\ne0$. If $\mathrm{wt}(u)$ is even the first term vanishes and
+the weight is $\mathrm{wt}(u)\ge2$, with equality attained (here $s\ge2$ is needed, so
+that some $u$ of weight exactly $2$ exists). If $\mathrm{wt}(u)$ is odd the weight is
+$s+\mathrm{wt}(u)\ge s+1\ge3$. Hence $d(C_s)=2$, and $d(D_s)=2$ by (vi); by (ii) the
+dual distance of $C_s$ is $d(D_s)=2$ as well.
+
+(v) No fixed coordinate: by (iii) no marginal is degenerate, and coordinate $i$ is
+fixed iff $e_i\in C^\perp$ iff its marginal is $0$. No completely free coordinate:
+suppose $e_i\in C_s$. If $i$ lies in the second block then $e_i=(0\mid e_{i-s})$ forces
+$u=e_{i-s}$ and $\oplus u=0$, i.e.\ $1=0$. If $i$ lies in the first block then
+$e_i=(e_i\mid0)$ forces $u=0$ and hence $(\oplus u)\one_s=0\ne e_i$. So $e_i\notin C_s$
+for all $i$; by (vi) the same holds for $D_s$. (Equivalently, $C_s$ has no free
+coordinate iff $C_s^\perp=D_s$ has no fixed one.)
+
+(vi) $\sigma\bigl((\oplus u)\one_s,u\bigr)=\bigl(u,(\oplus u)\one_s\bigr)\in D_s$, and
+$\sigma$ is a bijection $C_s\to D_s$ because it is injective and the two codes have
+equal cardinality. Being a coordinate permutation of $\F_2^n$, $\sigma$ preserves
+Hamming distance, so all intrinsic metric invariants listed agree.
+
+(vii) Immediate from (ii) and Proposition~\ref{prop:scope}(a). Note that equality of
+\emph{labelled} cut ranks does \emph{not} follow from (vi), which moves the bipartition;
+it follows from self-duality of $\lambda$, i.e.\ $\lambda_{C_s}(S)=\lambda_{C_s^\perp}(S)
+=\lambda_{D_s}(S)$ for every $S$, together with Proposition~\ref{prop:cut}.
+
+(viii) From (ii) the matrix $G=[\,J\mid I_s\,]$ with $J$ the all-ones $s\times s$
+matrix generates $C_s$, and $H=[\,I_s\mid J\,]$ is a parity-check matrix for it,
+since $GH^{\mathsf T}=J\cdot I_s+I_s\cdot J=J+J=0$ over $\F_2$ and
+$\rank H=s=n-\dim C_s$. For a binary matroid represented as $M[\,I\mid A\,]$,
+connectedness is equivalent to connectedness of the fundamental bipartite graph of
+$A$; here $A=J$, so that graph is the complete bipartite graph $K_{s,s}$, which is
+connected. Self-duality of $\lambda$ transfers the conclusion to $D_s$.
+
+(ix) Let $R$ consist of $r$ coordinates of the first block. A codeword
+$((\oplus u)\one_s,u)$ of $C_s$ has support inside $R$ only if $u=0$ (the second block
+is disjoint from $R$), and then the codeword is $0$; so $C_s[R]=\{0\}$,
+$\dim C_s[R]=0$ and $\Idyn^{C_s}(R)=r$ by \eqref{eq:idyn}. A codeword
+$(v,(\oplus v)\one_s)$ of $D_s$ has support inside $R$ iff $\oplus v=0$ and
+$\supp(v)\subseteq R$; thus $D_s[R]$ is isomorphic to the even-weight code on the $r$
+coordinates of $R$, of dimension $r-1$, and $\Idyn^{D_s}(R)=r-(r-1)=1$. The increment
+counts are $|C[R]|=2^{\dim C[R]}$, namely $1$ and $2^{r-1}$.
+
+Finally $O_3(C_s)=O_3(D_s)$: the prices and all labelled flattening ranks agree by
+(vii); $\dim$ and cardinality agree by (i); the labelled marginals agree by (iii), all
+of them being $2^{s-1}$, so labelling adds nothing; and the distance distribution,
+covering radius and component counts agree by (vi).
 \end{proof}
+
 \begin{remark}
 Matroid connectedness must not be read as mobility. Both codes have minimum distance
 two, so no nontrivial single-bit constraint-preserving move exists and the single-bit
-solution graph is totally disconnected in both.
+solution graph is totally disconnected in both. For $R$ inside the first block one
+computes from \eqref{eq:decomp} that $\lambda(R)=1$ for both codes, with
+$(\dvis,\dmob)=(r-1,0)$ for $C_s$ and $(0,r-1)$ for $D_s$: duality has exchanged
+visibility and mobility and left the boundary coupling fixed, which is exactly the
+mechanism of the separation.
 \end{remark}
 
-\section{The sharp observational ambiguity theorem}
-We separate four observers and never pool them. $O_0$ is the complete Euclidean price
-family at all labelled placements; $O_1$ adds code dimension and solution
-cardinality; $O_2$ adds every \emph{labelled} coordinate marginal; $O_3$ adds the
-complete Hamming-distance distribution, the covering radius and the
-connectivity-component counts at every threshold.
+\section{The sharp observational ambiguity theorem}\label{sec:sharp}
+Throughout this section $\mathcal C_{2s,s}$ is the class of binary linear codes of
+length $n=2s$ ($s\ge1$) and dimension $s$, the target is $f_R(C)=\Idyn^C(R)$ for a
+fixed nonempty proper $R\subseteq[n]$, and we abbreviate $r=|R|$ and
+$m=\min(|R|,n-|R|)\ge1$.
 
 \begin{theorem}[Upper bound]\label{thm:B1}
-If $C,D$ have the same dimension and $\lambda_C(R)=\lambda_D(R)=\lambda$ then
-$\Idyn^C(R)-\Idyn^D(R)=\dim\pi_RD-\dim\pi_RC$ and
+Let $C,D\subseteq\F_2^n$ be binary linear codes with $\dim C=\dim D$ and
+$\lambda_C(R)=\lambda_D(R)=\lambda$ for a fixed $R$. Then
+\begin{equation}\label{eq:diffproj}
+\Idyn^C(R)-\Idyn^D(R)\;=\;\dim\pi_RD-\dim\pi_RC\;=\;\dim\pi_{R^c}C-\dim\pi_{R^c}D
+\end{equation}
+and consequently
 \[
 \bigl|\Idyn^C(R)-\Idyn^D(R)\bigr|\;\le\;\min(|R|,n-|R|)-\lambda(R).
 \]
 \end{theorem}
-\begin{theorem}[Sharp ambiguity]\label{thm:B}
-On the class of binary linear codes of length $n=2s$ and dimension $s$, for every
-nonempty proper $R$,
+\begin{proof}
+By \eqref{eq:decomp}, $\Idyn^C(R)=|R|-\dim\pi_RC+\lambda$ and likewise for $D$ with
+the same $|R|$ and the same $\lambda$; subtracting gives the first equality in
+\eqref{eq:diffproj}. For the second, rank--nullity applied to $\pi_{R^c}|_C$, whose
+kernel is $\{c\in C:\supp c\subseteq R\}=C[R]$, gives
+$\dim C[R]=\dim C-\dim\pi_{R^c}C$ and hence
+\begin{equation}\label{eq:complementid}
+\Idyn^C(R)\;=\;|R|-\dim C+\dim\pi_{R^c}C ;
+\end{equation}
+subtracting the same identity for $D$ and using $\dim C=\dim D$ yields the second
+equality.
+
+Now bound each expression. From \eqref{eq:decomp}, $\dim\pi_RC=\dmob^C(R)+\lambda$
+with $0\le\dmob^C(R)\le|R|-\lambda$, so $\dim\pi_RC\in[\lambda,|R|]$, and identically
+$\dim\pi_RD\in[\lambda,|R|]$. Two numbers in an interval of length $|R|-\lambda$
+differ by at most $|R|-\lambda$, so the first expression in \eqref{eq:diffproj} is
+bounded in absolute value by $|R|-\lambda$. For the complement, $\lambda$ is symmetric,
+$\lambda_C(R^c)=\lambda_C(R)=\lambda=\lambda_D(R)=\lambda_D(R^c)$ by
+Proposition~\ref{prop:cut}, so the same argument at $R^c$ gives
+$\dim\pi_{R^c}C,\dim\pi_{R^c}D\in[\lambda,|R^c|]$ and bounds the second expression in
+\eqref{eq:diffproj} by $|R^c|-\lambda=n-|R|-\lambda$. Taking the smaller of the two
+bounds completes the proof.
+\end{proof}
+
+\begin{corollary}[Antisymmetry under complementation]\label{cor:anti}
+Under the hypotheses of Theorem~\ref{thm:B1},
 \[
-\omega_{f_R,O_1}(0)=\min(|R|,n-|R|),\qquad
-\omega_{f_R,O_2}(0)=\omega_{f_R,O_3}(0)=\min(|R|,n-|R|)-1 .
+\Idyn^C(R^c)-\Idyn^D(R^c)\;=\;-\bigl(\Idyn^C(R)-\Idyn^D(R)\bigr).
 \]
-The second value requires \emph{no} connectedness hypothesis: a confinement
-difference of $|R|$ forces projected dimensions $0$ and $|R|$ by \eqref{eq:decomp},
-i.e.\ all coordinates of $R$ fixed in one code and all uniform in the other, which
-labelled marginals exclude. The $O_1$ extremisers are the coordinate-subspace codes
-with one block fixed and the other free; they agree in intrinsic Hamming geometry and
-have identically vanishing cut ranks. The $O_2$ and $O_3$ values are attained by
-$C_s,D_s$ of Theorem~\ref{thm:A}, so connectedness costs nothing in sharpness.
+\end{corollary}
+\begin{proof}
+Apply the first equality of \eqref{eq:diffproj} at the region $R^c$, legitimate since
+$\lambda_C(R^c)=\lambda_D(R^c)$: it gives
+$\Idyn^C(R^c)-\Idyn^D(R^c)=\dim\pi_{R^c}D-\dim\pi_{R^c}C$. Compare with the second
+equality of \eqref{eq:diffproj}.
+\end{proof}
+
+\begin{lemma}[Range of the target]\label{lem:range}
+For $C\in\mathcal C_{2s,s}$ and nonempty proper $R$ with $r=|R|$,
+\[
+f_R(C)\in
+\begin{cases}
+[\,0,\;r\,], & r\le s,\\[2pt]
+[\,r-s,\;s\,], & r>s,
+\end{cases}
+\]
+and in both cases the interval has length exactly $m=\min(r,n-r)$. Both endpoints are
+attained within $\mathcal C_{2s,s}$. Consequently $\omega_{f_R,O}(0)\le m$ for
+\emph{every} observer $O$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:complementid}, $f_R(C)=r-s+\dim\pi_{R^c}C$. Rank--nullity gives
+$\dim\pi_{R^c}C=s-\dim C[R]$ with $0\le\dim C[R]\le\min(r,s)$, and also
+$\dim\pi_{R^c}C\le\min(n-r,s)$; both bounds are the only constraints, since
+$\dim\pi_{R^c}C$ is the dimension of a subspace of $\F_2^{R^c}$ that is the image of
+an $s$-dimensional space. Hence
+$\dim\pi_{R^c}C\in[\max(0,s-r),\,\min(n-r,s)]$ and
+$f_R(C)\in[r-s+\max(0,s-r),\,r-s+\min(2s-r,s)]$. If $r\le s$ this is $[0,r]$; if
+$r>s$ it is $[r-s,s]$, of length $2s-r=n-r$. Attainment: for $r\le s$ take
+$C=\F_2^{B}$ with $B\subseteq R^c$, $|B|=s$ (possible as $|R^c|=2s-r\ge s$), giving
+$C[R]=\{0\}$ and $f_R(C)=r$; and $C=\F_2^{R\cup A}$ with $A\subseteq R^c$,
+$|A|=s-r$, giving $C[R]=\F_2^R$ and $f_R(C)=0$. For $r>s$ take $C=\F_2^B$ with
+$B\subseteq R$, $|B|=s$, giving $f_R(C)=r-s$; and $C=\F_2^{R^c\cup A}$ with
+$A\subseteq R$, $|A|=r-s$, giving $\dim C[R]=|A|=r-s$ and $f_R(C)=s$. (Here
+$\F_2^S\subseteq\F_2^n$ denotes the coordinate subspace of vectors supported in $S$.)
+\end{proof}
+
+\begin{theorem}[Sharp ambiguity]\label{thm:B}
+Let $s\ge2$, $n=2s$, and let $R\subseteq[n]$ be nonempty and proper, $r=|R|$,
+$m=\min(r,n-r)$. On the class $\mathcal C_{2s,s}$, with target $f_R$,
+\[
+\omega_{f_R,O_0}(0)=\omega_{f_R,O_1}(0)=m,
+\qquad
+\omega_{f_R,O_2}(0)=\omega_{f_R,O_3}(0)=m-1 .
+\]
+In particular the second value requires \emph{no} connectedness hypothesis, and the
+$O_2$/$O_3$ value is attained by the connected mutually dual pair $C_s,D_s$ of
+Theorem~\ref{thm:A}, so connectedness costs nothing in sharpness.
 \end{theorem}
+
+\begin{proof}
+All four observers and the class are equivariant for the coordinate permutation action
+of $\mathfrak S_n$, and $f_{\sigma R}(\sigma C)=f_R(C)$; hence each
+$\omega_{f_R,O_i}(0)$ depends only on $r$, and we may choose $R$ conveniently.
+Lemma~\ref{lem:O0O1} gives the first equality, so it suffices to treat $O_1,O_2,O_3$.
+Lemma~\ref{lem:range} gives the upper bound $m$ for all four.
+
+\smallskip\noindent\textbf{$O_1$ attains $m$.}
+Let $C,D$ be the two coordinate subspaces exhibited in the attainment part of
+Lemma~\ref{lem:range}, i.e.\ $\{C,D\}=\{\F_2^{R\cup A},\F_2^{B}\}$ for $r\le s$ and
+$\{\F_2^{R^c\cup A},\F_2^{B}\}$ for $r>s$. Both lie in $\mathcal C_{2s,s}$ and
+$|f_R(C)-f_R(D)|=m$. For any coordinate subspace $\F_2^S$ the indicator tensor
+factorises,
+\[
+T_{\F_2^S}=\bigotimes_{i\in S}(e_0+e_1)\otimes\bigotimes_{i\notin S}e_0 ,
+\]
+a nonzero product tensor; any two nonzero product tensors of the same format are
+carried to one another by invertible local maps, hence are locally equivalent, so all
+their prices agree (each equals $H$ of the unit tensor $\Delta(1)$, namely $0$) and
+all labelled flattening ranks equal $1$. Equivalently, by \eqref{eq:lambda},
+$\lambda_{\F_2^S}(T)=0$ for every $T$. Together with $\dim=s$ and $|{\cdot}|=2^s$ this
+gives $O_1(C)=O_1(D)$, so $\omega_{f_R,O_1}(0)\ge m$, and equality follows from
+Lemma~\ref{lem:range}.
+
+\smallskip\noindent\textbf{$O_2$ and $O_3$ are bounded by $m-1$.}
+Since $O_3$ refines $O_2$, it suffices to prove the bound for $O_2$. Suppose for
+contradiction that $C,D\in\mathcal C_{2s,s}$ satisfy $O_2(C)=O_2(D)$ and
+$|f_R(C)-f_R(D)|=m$ (by Lemma~\ref{lem:range} no larger value is possible).
+
+Because $O_2$ refines $O_0$, Proposition~\ref{prop:cut} gives
+$\lambda_C(S)=\lambda_D(S)$ for every $S$; write $\lambda=\lambda_C(R)=\lambda_D(R)$.
+Theorem~\ref{thm:B1} then applies and yields $m=|f_R(C)-f_R(D)|\le m-\lambda$, forcing
+\begin{equation}\label{eq:lamzero}
+\lambda\;=\;0 .
+\end{equation}
+
+\emph{Case $r\le s$, so $m=r$.} By \eqref{eq:diffproj} and \eqref{eq:lamzero},
+$|\dim\pi_RD-\dim\pi_RC|=r$ with both dimensions in $[0,r]$; hence
+$\{\dim\pi_RC,\dim\pi_RD\}=\{0,r\}$, and we may name them so that
+$\dim\pi_RC=0$ and $\dim\pi_RD=r$.
+\begin{itemize}\itemsep1pt
+\item $\dim\pi_RC=0$ means $\pi_RC=\{0\}$: every coordinate $i\in R$ satisfies $c_i=0$
+for all $c\in C$, so its labelled marginal is $0$.
+\item $\dim\pi_RD=r$ together with $\lambda_D(R)=0$ gives, by \eqref{eq:decomp},
+$\dvis^D(R)=|R|-\dim\pi_RD=0$ and hence $\dmob^D(R)=\dim D[R]=r$, i.e.\
+$\F_2^R\subseteq D$. In particular $e_i\in D$ for every $i\in R$, so the labelled
+marginal of $D$ at $i$ is $|D|/2=2^{s-1}$.
+\end{itemize}
+Since $R\ne\emptyset$, pick $i\in R$: the labelled marginal at $i$ is $0$ for $C$ and
+$2^{s-1}\ge2$ for $D$ (recall $s\ge2$). This contradicts $O_2(C)=O_2(D)$.
+
+\emph{Case $r>s$, so $m=n-r=|R^c|$ and $1\le|R^c|<s$.} Here we pass to the
+complementary projection. Corollary~\ref{cor:anti} applies --- its hypothesis
+$\lambda_C(R)=\lambda_D(R)$ holds, and the common connectivity identity
+$\lambda(R)=\lambda(R^c)$ of Proposition~\ref{prop:cut} gives
+$\lambda_C(R^c)=\lambda_D(R^c)=0$ as well --- and yields
+\[
+|f_{R^c}(C)-f_{R^c}(D)|\;=\;|f_R(C)-f_R(D)|\;=\;n-r\;=\;|R^c| .
+\]
+Thus the pair $(C,D)$ realises the extreme difference $|R^c|$ at the region $R^c$,
+whose size is at most $s$; the argument of the previous case, applied verbatim with
+$R$ replaced by $R^c$, produces a coordinate $i\in R^c$ at which the labelled
+marginals of $C$ and $D$ are $0$ and $2^{s-1}$. Again this contradicts
+$O_2(C)=O_2(D)$. Hence $\omega_{f_R,O_2}(0)\le m-1$, and the same for $O_3$.
+
+\smallskip\noindent\textbf{$O_3$ (hence $O_2$) attains $m-1$.}
+If $m=1$ the bound is $0$ and is attained trivially ($C=D$). Let $m\ge2$.
+
+If $r\le s$, by the permutation equivariance take $R$ to be $r$ coordinates of the
+first block and let $C=C_s$, $D=D_s$ of Theorem~\ref{thm:A}. Then
+$O_3(C_s)=O_3(D_s)$ and $f_R(C_s)-f_R(D_s)=r-1=m-1$ by Theorem~\ref{thm:A}(ix).
+
+If $r>s$, take $R$ so that $R^c$ consists of $|R^c|=n-r$ coordinates of the first
+block, again legitimate by equivariance since $n-r<s$. Theorem~\ref{thm:A}(ix) at the
+region $R^c$ gives $|f_{R^c}(C_s)-f_{R^c}(D_s)|=(n-r)-1=m-1$, and
+Corollary~\ref{cor:anti} --- whose hypotheses hold, both codes having
+$\dim=s$ and $\lambda_{C_s}(R^c)=\lambda_{D_s}(R^c)$ by Theorem~\ref{thm:A}(vii) ---
+transports this to $|f_R(C_s)-f_R(D_s)|=m-1$. Since $O_3(C_s)=O_3(D_s)$, the modulus
+is at least $m-1$ in both cases, and equality follows from the bound just proved.
+\end{proof}
+
 \begin{remark}
 Consequently the earlier statement that connectedness improves the bound by one bit is
 correct only relative to an observer \emph{without} labelled marginals. The two
-mechanisms do not compose.
+mechanisms do not compose: the $O_1$ extremisers are disconnected (all their cut ranks
+vanish), while the $O_2$/$O_3$ extremisers are connected but lose exactly one bit of
+ambiguity.
 \end{remark}
 
 \section{Minimax estimation consequences}
-\begin{theorem}\label{thm:C}
-For unrestricted real estimators seeing $O(C)$ exactly,
-$E^*=\tfrac12\omega_{f_R,O}(0)$; under $O_2$ or $O_3$ this is
-$(\min(|R|,n-|R|)-1)/2$. For integer estimators
-$E^*_{\mathbb Z}=\lceil\omega_{f_R,O}(0)/2\rceil$. Under the stated mechanism the
-conditional transition entropy is $|R|-\Idyn^C(R)$ and the admissible count is
-$2^{|R|-\Idyn^C(R)}$; the former inherits the same additive modulus, while for the
-latter the optimal multiplicative estimate on a fibre with values $a<b$ is
-$\sqrt{ab}$ with worst-case factor $\sqrt{b/a}$, so the construction of
-Theorem~\ref{thm:A} forces a multiplicative error of at least $2^{(r-1)/2}$.
+\begin{theorem}[Chebyshev centre, integer and multiplicative forms]\label{thm:C}
+Let $\mathcal C$ be a finite class, $O$ an observer and $f:\mathcal C\to\mathbb R$ a
+target, in the sense of Section~\ref{sec:formal}.
+\begin{enumerate}\itemsep1pt
+\item[(a)] $E^*(f,O)=\tfrac12\,\omega_{f,O}(0)$, attained by the estimator that
+assigns to each fibre the midpoint of the interval spanned by $f$ on it.
+\item[(b)] If $f$ is integer-valued then
+$E^*_{\mathbb Z}(f,O)=\bigl\lceil\tfrac12\omega_{f,O}(0)\bigr\rceil$.
+\item[(c)] Let $g:\mathcal C\to\mathbb R_{>0}$ be a strictly positive target. Fix an
+observational fibre $F$ and let
+\[
+a=\min_{C\in F}g(C)>0,\qquad b=\max_{C\in F}g(C)
+\]
+be the minimum and the maximum positive values taken by $g$ on that fibre. Then
+\[
+\inf_{q>0}\ \max_{C\in F}\ \max\bigl(q/g(C),\,g(C)/q\bigr)\;=\;\sqrt{b/a},
+\]
+attained uniquely at the geometric midpoint $q=\sqrt{ab}$; and
+$E^*_\times(g,O)=\max_F\sqrt{b_F/a_F}$.
+\end{enumerate}
+Applied to $f_R$ on $\mathcal C_{2s,s}$: under $O_2$ or $O_3$ the additive minimax
+error is $(\min(|R|,n-|R|)-1)/2$ and the integer minimax error is
+$\lceil(\min(|R|,n-|R|)-1)/2\rceil$. Applied to $g_R(C)=|C[R]|$ and the
+$O_3$-fibre containing the pair of Theorem~\ref{thm:A} with $R$ inside the first
+block, one has $a=1$ and $b\ge2^{r-1}$, so the multiplicative minimax factor is at
+least $2^{(r-1)/2}$. Finally, the conditional transition entropy of the mechanism is
+$|R|-\Idyn^C(R)=\log_2g_R(C)$ and therefore inherits the same additive modulus as
+$f_R$.
 \end{theorem}
+
+\begin{proof}
+(a) The fibres $\{F\}$ of $O$ partition $\mathcal C$, and an estimator is exactly a
+choice of one real number $t_F=\hat f(O(C))$, $C\in F$, for each fibre, the choices
+being unconstrained and independent across fibres. Hence
+\[
+\mathcal E(\hat f)=\max_{C\in\mathcal C}\bigl|\hat f(O(C))-f(C)\bigr|
+=\max_F\ \max_{C\in F}|t_F-f(C)| ,
+\]
+and the infimum over $\hat f$ may be taken fibrewise:
+$E^*(f,O)=\max_F\inf_{t\in\mathbb R}\max_{C\in F}|t-f(C)|$. For a nonempty finite set
+$V=f(F)\subseteq\mathbb R$ with $\alpha=\min V$, $\beta=\max V$ one has
+$\max_{v\in V}|t-v|=\max(t-\alpha,\beta-t)$, a maximum of an increasing and a
+decreasing affine function of $t$, minimised where they are equal, at
+$t=\tfrac12(\alpha+\beta)$, with common value $\tfrac12(\beta-\alpha)=
+\tfrac12\diam V$. Taking the maximum over fibres gives
+$E^*=\max_F\tfrac12\diam f(F)=\tfrac12\omega_{f,O}(0)$ by
+Definition~\ref{def:modulus}.
+
+(b) With $V,\alpha,\beta$ as above and $\alpha,\beta\in\mathbb Z$, put $w=\beta-\alpha$.
+The choice $t=\alpha+\lfloor w/2\rfloor\in\mathbb Z$ gives
+$\max(\lfloor w/2\rfloor,\lceil w/2\rceil)=\lceil w/2\rceil$. Conversely for any
+$t\in\mathbb Z$, $|t-\alpha|+|t-\beta|\ge\beta-\alpha=w$, so
+$\max(|t-\alpha|,|t-\beta|)\ge w/2$, and being an integer it is
+$\ge\lceil w/2\rceil$. Hence the fibrewise value is exactly $\lceil w/2\rceil$, and
+maximising over fibres gives $\lceil\tfrac12\omega_{f,O}(0)\rceil$ --- note that the
+maximum of $\lceil w_F/2\rceil$ over fibres is $\lceil\max_Fw_F/2\rceil$, the ceiling
+being nondecreasing.
+
+(c) For fixed $q>0$, $\max_{C\in F}\max(q/g(C),g(C)/q)=\max(q/a,b/q)$, since $q/g$ is
+maximised over the fibre at the minimum value $g=a$ and $g/q$ at the maximum value
+$g=b$. The function $q\mapsto q/a$ is strictly increasing and $q\mapsto b/q$ strictly
+decreasing on $(0,\infty)$, so their maximum is minimised where they cross, namely at
+$q/a=b/q$, i.e.\ $q=\sqrt{ab}$, with common value $\sqrt{b/a}$; strict monotonicity
+makes the minimiser unique. (This is (a) transported by $\log$: the multiplicative
+Chebyshev centre is the geometric midpoint.) Maximising over fibres gives
+$E^*_\times$.
+
+The applications are immediate: Theorem~\ref{thm:B} supplies
+$\omega_{f_R,O_2}(0)=\omega_{f_R,O_3}(0)=m-1$ for (a) and (b); for the multiplicative
+claim, $C_s$ and $D_s$ lie in one $O_3$-fibre with $g_R(C_s)=1$ and
+$g_R(D_s)=2^{r-1}$ by Theorem~\ref{thm:A}(ix), so the fibre minimum is $a=1$ (as
+$g_R\ge1$ always) and its maximum is $b\ge2^{r-1}$, whence $\sqrt{b/a}\ge2^{(r-1)/2}$.
+The entropy statement holds because $|R|-\Idyn^C(R)=\log_2|C[R]|$ differs from
+$-f_R(C)$ by the fibre-constant $|R|$.
+\end{proof}
 
 \section{Complementary-observable recovery}
 \begin{theorem}\label{thm:D}
-$\Idyn^C(R)=|R|-\log_2|\pi_RC|+\lambda(R)$. Hence, given the region size and the cut
-rank, projected dimension and confinement determine each other bijectively.
+For every binary linear code $C$ of length $n$ and every $R\subseteq[n]$,
+\[
+\Idyn^C(R)=|R|-\log_2|\pi_RC|+\lambda(R).
+\]
+Hence, given the region size and the cut rank, projected dimension and confinement
+determine each other bijectively.
 \end{theorem}
+\begin{proof}
+This is the second display of \eqref{eq:decomp} with $\dim\pi_RC=\log_2|\pi_RC|$.
+\end{proof}
+
 A simpler identity needs no tensor information at all.
+
 \begin{theorem}\label{thm:Dprime}
 For every binary linear code $C$ of length $n$ and every $R\subseteq[n]$,
 \begin{equation}\label{eq:complement}
-\Idyn^C(R)\;=\;|R|-\dim C+\log_2\bigl|\pi_{R^c}C\bigr|.
+\Idyn^C(R)\;=\;|R|-\dim C+\log_2\bigl|\pi_{R^c}C\bigr| .
 \end{equation}
 \end{theorem}
 \begin{proof}
-The restriction of $\pi_{R^c}$ to $C$ has kernel
-$\{c\in C:\supp(c)\subseteq R\}=C[R]$, so rank--nullity gives
-$\dim\pi_{R^c}C=\dim C-\dim C[R]$, i.e.\ $\dim C[R]=\dim C-\dim\pi_{R^c}C$.
-Substituting into $\Idyn^C(R)=|R|-\dim C[R]$ finishes.
+This is \eqref{eq:complementid}, proved inside Theorem~\ref{thm:B1}: the restriction
+of $\pi_{R^c}$ to $C$ has kernel $\{c\in C:\supp(c)\subseteq R\}=C[R]$, so
+rank--nullity gives $\dim\pi_{R^c}C=\dim C-\dim C[R]$; substituting into
+$\Idyn^C(R)=|R|-\dim C[R]$ finishes.
 \end{proof}
+
 The right-hand side of \eqref{eq:complement} involves only the code dimension and the
-cardinality of the projection onto the \emph{complement} of the region: no cut rank, no
-tensor price, no boundary-coupling term. Hence \emph{tensor geometry is not necessary
-for recovery}; a single projected cardinality together with the known dimension
-suffices, and we do not claim otherwise. On the extremal pair of
+cardinality of the projection onto the \emph{complement} of the region: no cut rank,
+no tensor price, no boundary-coupling term. Hence \emph{tensor geometry is not
+necessary for recovery}; a single projected cardinality together with the known
+dimension suffices, and we do not claim otherwise. On the extremal pair of
 Theorem~\ref{thm:A} the two codes differ in $\dim\pi_{R^c}$ by exactly $r-1$, so the
 complementary scalar carries precisely the missing information. Neither
 Theorem~\ref{thm:D} nor Theorem~\ref{thm:Dprime} asserts that its observable is the
 unique possible complement.
-\begin{proposition}
-For codes with no fixed coordinate, the zero-versus-positive marginal-price profile is
-exactly the independent-set family of the generator matroid $M_G$. Since a labelled
-binary matroid determines its code over $\F_2$, that profile is a \emph{complete}
-invariant on this class. A fixed coordinate contributes a rank-one tensor factor
-invisible to the price, and the equivalence then fails.
+
+\subsection{The marginal-price profile}
+The profile below is a \emph{different} observable from the price family $O_0$, and
+the distinction is essential: $O_0$ records prices of the full tensor $T_C$ at
+placements of all $n$ coordinates, and is dual-blind by
+Proposition~\ref{prop:scope}(a), whereas the profile records prices of
+\emph{contracted} tensors on subsets and is dual-sensitive. No statement about $O_0$
+is used in this subsection and none follows from it.
+
+\begin{definition}[Marginalisation and the profile]\label{def:marg}
+Let $\operatorname{char}\mathbb F\ne2$. For $R\subseteq[n]$ let
+$\mu_R:(\mathbb F^2)^{\otimes n}\to(\mathbb F^2)^{\otimes R}$ contract every factor
+$i\in R^c$ with the all-ones covector $e_0^*+e_1^*$; this is the ordinary tensor
+marginal, i.e.\ summation of coefficients over the complementary coordinates, and is
+\emph{not} an existential projection, a support map or a Boolean OR. A
+\emph{placement} of $R$ is a map $x:R\to\mathbb R^d$; it is \emph{nondegenerate} if
+$\diam x(R)>0$. The \emph{marginal-price profile} of $C$ is
+\[
+\mathcal M(C)=\bigl\{\bigl(R,\;H(\mu_R(T_C);x)\bigr)\ :\ \emptyset\ne R\subseteq[n],
+\ x\ \text{a nondegenerate placement of }R\bigr\},
+\]
+and its \emph{support pattern} is
+$\operatorname{supp}\mathcal M(C)=\{R\ne\emptyset: H(\mu_R(T_C);x)>0$ for some
+nondegenerate $x\}$.
+\end{definition}
+
+\begin{lemma}[Marginalisation of an indicator tensor]\label{lem:marg}
+Let $\operatorname{char}\mathbb F\ne2$. For every binary linear $C\subseteq\F_2^n$ and
+every $R\subseteq[n]$,
+\[
+\mu_R(T_C)\;=\;\bigl|C[R^c]\bigr|\cdot T_{\pi_RC},
+\]
+the scalar $|C[R^c]|=2^{\dim C[R^c]}$ being nonzero in $\mathbb F$. Hence
+$\mu_R(T_C)$ and $T_{\pi_RC}$ agree on every normalised spectral price and every
+flattening rank.
+\end{lemma}
+\begin{proof}
+$\mu_R(T_C)=\sum_{x\in C}\bigotimes_{i\in R}e_{x_i}
+=\sum_{y\in\pi_RC}\#\{x\in C:\pi_Rx=y\}\bigotimes_{i\in R}e_{y_i}$. The fibre of
+$\pi_R|_C$ over $y$ is a coset of $\ker(\pi_R|_C)=C[R^c]$ and so has exactly
+$|C[R^c]|$ elements, independent of $y$. The scalar is a power of $2$, hence invertible
+in $\mathbb F$, and normalised prices and ranks are scale-invariant.
+\end{proof}
+
+\begin{lemma}[Matroid reconstruction over $\F_2$]\label{lem:matroid}
+Let $C\subseteq\F_2^n$ be a binary linear code, $G$ a generator matrix, and
+$M_G$ the matroid of the columns of $G$ on the labelled ground set $[n]$, with rank
+function $r_G(R)=\rank G_R=\dim\pi_RC$. Then the independent-set family of $M_G$
+determines $C$. Explicitly, $C^\perp$ is spanned by the indicator vectors of the
+circuits of $M_G$, and $C=(C^\perp)^\perp$.
+\end{lemma}
+\begin{proof}
+First, $\ker G=\{v\in\F_2^n:Gv^{\mathsf T}=0\}=C^\perp$, the rows of $G$ spanning $C$.
+A set $R$ is dependent in $M_G$ iff some nonzero $v\in C^\perp$ has
+$\supp(v)\subseteq R$, i.e.\ iff $C^\perp[R]\ne\{0\}$; so the circuits of $M_G$ are
+exactly the minimal supports of nonzero elements of $C^\perp$. If $R$ is a circuit then
+$\dim C^\perp[R]=1$: two independent elements would, after adding them, produce a
+nonzero element supported in a proper subset of $R$ unless their supports coincide
+with $R$, and over $\F_2$ a vector is determined by its support, so $C^\perp[R]$
+contains exactly one nonzero vector, whose support must be all of $R$ by minimality.
+That vector is $\one_R$, so $\one_R\in C^\perp$ for every circuit $R$.
+
+Conversely let $0\ne v\in C^\perp$. Then $\supp(v)$ is dependent and contains a
+circuit $R_0$; the vector $v+\one_{R_0}\in C^\perp$ has support
+$\supp(v)\setminus R_0$, strictly smaller than $\supp(v)$ because
+$R_0\ne\emptyset$. Induction on the weight gives $v$ as a sum of circuit indicators.
+Hence $C^\perp=\langle\one_R:R\ \text{a circuit of }M_G\rangle$, which is determined
+by the independent-set family, and so is $C=(C^\perp)^\perp$. (This is the classical
+unique $\F_2$-representability of binary matroids; we have given the proof to keep the
+paper self-contained.)
+\end{proof}
+
+\begin{proposition}[Marginal-price profile]\label{prop:profile}
+Let $\operatorname{char}\mathbb F\ne2$ and let $C\subseteq\F_2^n$ be a binary linear
+code with \emph{no fixed coordinate}, i.e.\ $e_i\notin C^\perp$ for every $i\in[n]$
+(equivalently every one-coordinate marginal of $C$ is non-degenerate). Then for every
+nonempty $R\subseteq[n]$,
+\[
+H\bigl(\mu_R(T_C);x\bigr)=0\ \text{ for every nondegenerate placement }x
+\quad\Longleftrightarrow\quad
+R\ \text{is independent in }M_G .
+\]
+Consequently $\operatorname{supp}\mathcal M(C)$ is exactly the family of dependent
+sets of $M_G$, its complement among the nonempty sets is the family of nonempty
+independent sets, and by Lemma~\ref{lem:matroid} the support pattern of the
+marginal-price profile is a \emph{complete} invariant on the class of length-$n$
+binary codes with no fixed coordinate: it determines $C$ uniquely.
+
+The hypothesis is necessary. For $n=1$ the two codes $\{0\}$ and $\F_2$ have
+$\mu_{\{1\}}(T_C)$ equal to $e_0$ and $e_0+e_1$, both nonzero product tensors, so
+both profiles are identically zero while the codes differ; the first has a fixed
+coordinate. More generally, appending a fixed coordinate $n$ to $C'$ gives
+$T_{C'\times\{0\}}=T_{C'}\otimes e_0$, so $R\in\operatorname{supp}\mathcal M$ iff
+$R\setminus\{n\}\in\operatorname{supp}\mathcal M'$, and the profile cannot see the
+appended coordinate.
 \end{proposition}
+\begin{proof}
+Write $L=\pi_RC\subseteq\F_2^R$ and $\ell=|R|$. By Lemma~\ref{lem:marg} the prices of
+$\mu_R(T_C)$ are those of $T_L$.
+
+If $\ell=1$ then $T_L$ is one of $e_0$ or $e_0+e_1$, a nonzero vector, hence a product
+tensor, and $H(T_L;x)=0$ for every $x$; on the other side, $\{i\}$ is independent in
+$M_G$ iff the $i$-th column of $G$ is nonzero iff $e_i\notin C^\perp$, which holds by
+hypothesis. Both sides are therefore true and the equivalence holds.
+
+Let $\ell\ge2$. By Proposition~\ref{prop:cut} applied to the code $L$ on the ground
+set $R$, the two-site placement of a nonempty proper $S\subseteq R$ against $R\setminus S$
+is nondegenerate and gives $H(T_L;z_{S\mid R\setminus S})=\lambda_L(S)$. Hence
+$H(T_L;x)=0$ for all nondegenerate $x$ implies $\lambda_L(S)=0$ for all such $S$.
+Conversely $\lambda_L\equiv0$ forces $L$ to split as a direct sum over singletons,
+$L=\prod_{i\in R}L_i$ with each $L_i\subseteq\F_2$ a subspace, i.e.\ $L=\F_2^{S_0}$ for
+some $S_0\subseteq R$ (a coordinate subspace of $\F_2^R$); then
+$T_L=\bigotimes_{i\in S_0}(e_0+e_1)\otimes\bigotimes_{i\in R\setminus S_0}e_0$ is a
+nonzero product tensor and $H(T_L;x)=0$ for every placement. So
+\[
+H(\mu_R(T_C);x)=0\ \forall x
+\iff \pi_RC\ \text{is a coordinate subspace }\F_2^{S_0}\ \text{of}\ \F_2^R .
+\]
+Suppose $\pi_RC=\F_2^{S_0}$. Then inside $\F_2^R$, using
+$(\pi_RC)^\perp=C^\perp[R]$, we get
+$C^\perp[R]=\langle e_i:i\in R\setminus S_0\rangle$. Each such $e_i$ lies in
+$C^\perp$, making coordinate $i$ fixed, which the hypothesis forbids; hence
+$R\setminus S_0=\emptyset$, $\pi_RC=\F_2^R$ and $\dim\pi_RC=|R|$. Conversely if
+$\dim\pi_RC=|R|$ then $\pi_RC=\F_2^R$ is a coordinate subspace. Finally
+$\dim\pi_RC=\rank G_R=r_G(R)$, so $\dim\pi_RC=|R|$ is precisely independence of $R$ in
+$M_G$. The remaining assertions are Lemma~\ref{lem:matroid} and the two displayed
+counterexamples, which are direct computations.
+\end{proof}
 
 \section{A representation-dependent obstruction}
 \begin{theorem}\label{thm:E}
-Let $F=x_1\wedge\dots\wedge x_k$ at the all-zero assignment and let a rule select
-uniformly among violated clause \emph{occurrences} with multiplicities $m_i\ge1$,
-giving $P_m(i)=m_i/\sum_jm_j$. Then
+Let $k\ge2$, let $F=x_1\wedge\dots\wedge x_k$ be evaluated at the all-zero assignment,
+so that all $k$ unit clauses are violated, and let a selection rule choose uniformly
+among violated clause \emph{occurrences} with multiplicities $m_i\ge1$, giving
+$P_m(i)=m_i/M$ where $M=\sum_jm_j$. Estimators are probability distributions $q$ on
+$[k]$ and the loss is total variation $\TV(q,p)=\tfrac12\sum_i|q_i-p_i|$. Then:
+\begin{enumerate}\itemsep1pt
+\item[(a)] for every integer $M\ge k$,
 \[
-\inf_q\sup_m d_{\mathrm{TV}}(q,P_m)=1-\tfrac1k,
-\qquad
-\inf_q\sup_{\sum m_i=M} d_{\mathrm{TV}}(q,P_m)=\Bigl(1-\tfrac1k\Bigr)\Bigl(1-\tfrac kM\Bigr).
+\min_{q\in\Delta_k}\ \max_{m:\,m_i\ge1,\ \sum m_i=M}\TV(q,P_m)
+=\frac{(k-1)(M-k)}{kM}=\Bigl(1-\frac1k\Bigr)\Bigl(1-\frac kM\Bigr),
 \]
+with both the minimum and the maximum attained: the unique optimal estimator is the
+uniform $q=(1/k,\dots,1/k)$, and the maximising multiplicity vectors are the
+permutations of $(M-k+1,1,\dots,1)$;
+\item[(b)] with $M$ unrestricted,
+$\displaystyle\inf_{q\in\Delta_k}\ \sup_{m:\,m_i\ge1}\TV(q,P_m)=1-\frac1k$,
+the infimum attained at the uniform $q$ and the supremum not attained;
+equivalently $1-1/k=\sup_{M\ge k}(1-1/k)(1-k/M)$.
+\end{enumerate}
 \end{theorem}
+
+\begin{proof}
+Write $\Delta_k$ for the probability simplex on $[k]$ and
+$\mathcal P_M=\{P_m:m_i\ge1\ \text{integers},\ \sum_im_i=M\}$, nonempty exactly when
+$M\ge k$. Two general facts are used. First, $p\mapsto\TV(q,p)$ is convex on
+$\Delta_k$, being a nonnegative combination of absolute values of affine functions;
+hence its maximum over a polytope is attained at a vertex. Second, for
+$p=\delta_i$ one has $\TV(q,\delta_i)=1-q_i$.
+
+(a) Let $K_M=\{p\in\Delta_k:p_i\ge1/M\ \text{for all }i\}$. Then
+$\mathcal P_M\subseteq K_M$, and $K_M$ is a simplex whose vertices are the $k$ points
+$w^{(j)}$ with $w^{(j)}_j=(M-k+1)/M$ and $w^{(j)}_i=1/M$ for $i\ne j$: indeed the
+substitution $p_i=1/M+(1-k/M)\tilde p_i$ is an affine bijection
+$\Delta_k\to K_M$ carrying $\delta_j$ to $w^{(j)}$. Each $w^{(j)}$ lies in
+$\mathcal P_M$, being $P_m$ for $m=(M-k+1)$ in position $j$ and $1$ elsewhere, which
+is a legitimate multiplicity vector since $M-k+1\ge1$. Therefore, by convexity,
+\[
+\max_{p\in\mathcal P_M}\TV(q,p)=\max_{p\in K_M}\TV(q,p)=\max_{1\le j\le k}\TV\bigl(q,w^{(j)}\bigr)
+=:\Phi(q),
+\]
+the first equality because $\mathcal P_M\subseteq K_M$ while all vertices of $K_M$ lie
+in $\mathcal P_M$.
+
+$\Phi$ is convex as a maximum of convex functions, and it is $\mathfrak S_k$-invariant:
+a permutation $\pi$ of the coordinates permutes $\{w^{(j)}\}$ and $\TV$ is
+permutation-equivariant, so $\Phi(q\circ\pi)=\Phi(q)$. If $q^*$ minimises $\Phi$ then so
+does the symmetrisation $\bar q=\frac1{k!}\sum_{\pi}q^*\circ\pi$, since
+$\Phi(\bar q)\le\frac1{k!}\sum_\pi\Phi(q^*\circ\pi)=\Phi(q^*)$; and $\bar q$ is the
+uniform distribution $u$. Hence $u$ is a minimiser, which is the matching lower bound.
+Its value is
+\[
+\Phi(u)=\TV\bigl(u,w^{(1)}\bigr)
+=\frac12\Bigl[\Bigl|\frac1k-\frac{M-k+1}{M}\Bigr|+(k-1)\Bigl|\frac1k-\frac1M\Bigr|\Bigr].
+\]
+Now $\frac{M-k+1}{M}-\frac1k=\frac{k(M-k+1)-M}{kM}=\frac{(k-1)(M-k)}{kM}\ge0$ and
+$\frac1k-\frac1M=\frac{M-k}{kM}\ge0$ because $M\ge k$, so
+\[
+\Phi(u)=\frac12\cdot\frac{(k-1)(M-k)+(k-1)(M-k)}{kM}=\frac{(k-1)(M-k)}{kM}
+=\Bigl(1-\frac1k\Bigr)\Bigl(1-\frac kM\Bigr).
+\]
+Uniqueness of the minimiser for $M>k$: $\Phi(q)\ge\max_j\bigl(w^{(j)}_j-q_j\bigr)
+=\frac{M-k+1}{M}-\min_jq_j$ (taking only the $j$-th term of the sum defining $\TV$),
+so any minimiser has $\min_jq_j\ge\frac{M-k+1}{M}-\Phi(u)=\frac1k$, forcing $q=u$.
+For $M=k$ the value is $0$ and $\mathcal P_M=\{u\}$, so $q=u$ is again the unique
+minimiser.
+
+(b) Since $\mathcal P_M\subseteq\Delta_k$ for every $M$, convexity gives
+$\TV(q,P_m)\le\max_i\TV(q,\delta_i)=1-\min_iq_i$ for all $m$. Conversely, taking
+$m_i=N$ and $m_j=1$ for $j\ne i$ and letting $N\to\infty$ gives $P_m\to\delta_i$ and
+hence $\sup_m\TV(q,P_m)\ge\TV(q,\delta_i)=1-q_i$ for every $i$. Therefore
+$\sup_m\TV(q,P_m)=1-\min_iq_i$, which is minimised over $\Delta_k$ by $q=u$ with value
+$1-1/k$; no $m$ with finite entries gives $P_m=\delta_i$, so the supremum is not
+attained. The stated identity with (a) follows by letting $M\to\infty$ in
+$(1-1/k)(1-k/M)$.
+\end{proof}
+
 This concerns a multiplicity-sensitive rule only. It does not apply to a deduplicating
-solver, to CDCL, or to an arbitrary WalkSAT implementation. It is a different
-mechanism from Theorem~\ref{thm:B}: there the ambiguity lies in the constraint object,
-here in the algorithm's input.
+solver, to CDCL, or to an arbitrary WalkSAT implementation. It is a different mechanism
+from Theorem~\ref{thm:B}: there the ambiguity lies in the constraint object, here in
+the algorithm's input.
 
 \section{Negative experimental results}
 Two pre-registered experiments tested whether constraint or geometric observables
-predict solver behaviour on frozen random $3$-SAT instances. In the first the partial
-correlation with a blind-zone measure moved from $+0.5745$ on training to $-0.1105$
-held out; in the second the held-out $R^2$ moved from $-0.1121$ for a baseline to
-$-0.9993$ with confinement features added, while the in-sample fit improved. Both are
-reported as failures. No retrospective feature selection was performed, and no
-predictive claim is made anywhere in this paper. Theorem~\ref{thm:E} offers a partial
-explanation: no observable of the solution set can be a complete predictor when the
-transition law depends on the representation.
+predict solver behaviour on frozen random $3$-SAT instances, using the held-out
+protocol of \cite{sat2026}. In the first the partial correlation with a blind-zone
+measure moved from $+0.5745$ on training to $-0.1105$ held out; in the second the
+held-out $R^2$ moved from $-0.1121$ for a baseline to $-0.9993$ with confinement
+features added, while the in-sample fit improved. Both are reported as failures. No
+retrospective feature selection was performed, and no predictive claim is made
+anywhere in this paper. Theorem~\ref{thm:E} offers a partial explanation: no
+observable of the solution set can be a complete predictor when the transition law
+depends on the representation.
 
-\section{Relation to earlier observational-blindness research}
-The common abstraction is target-specific observability: a target $f$, an observation
-$O$, and the modulus $\omega_{f,O}$. The present obstruction is \emph{exact},
-$\omega(0)>0$, induced by an invariance. By contrast a finite-window detector with
-strength $\kappa>0$ has $\omega(0)=0$ and a minimax error $\epsilon/\sqrt\kappa$ that
-merely grows as $\kappa\to0$: ill-conditioning, not erasure. We therefore do
-\emph{not} assert that local Clifford invariance, confluent interpolation and
-empirical operator-alignment effects are manifestations of one mathematical mechanism.
+\section{Relation to earlier observational-blindness research}\label{sec:relation}
+The common abstraction is target-specific observability in the sense of
+Section~\ref{sec:formal}: a target $f$, an observer $O$, and the modulus
+$\omega_{f,O}$. The present obstruction is \emph{exact}, $\omega(0)>0$, and is induced
+by an invariance. By contrast, a finite-window detector with confluent strength
+$\kappa>0$, as analysed in \cite{clusterblind}, has $\omega(0)=0$ and a minimax error
+$\epsilon/\sqrt\kappa$ that merely grows as $\kappa\to0$: ill-conditioning, not
+erasure. Likewise \cite{primegap} isolates an \emph{operator-dependent} residual --- a
+coherence excess that appears only when the selection and measurement operators share
+geometric structure, and which that paper's own controls show to be a property of the
+partition rather than an invariant of the selected set --- which again is a
+conditioning phenomenon and not a vanishing of identifiability. And in \cite{sat2026}
+the gap between an intrinsic solution space and an algorithm's observed subset is a
+\emph{coverage} limitation of a particular procedure, not an invariance of the
+constraint object. We therefore do \emph{not} assert that local Clifford invariance,
+confluent interpolation and empirical operator-alignment effects are manifestations of
+one mathematical mechanism; the shared content is the formal vocabulary of
+Section~\ref{sec:formal}, nothing more.
 
-\section{Prior art, limitations, reproducibility}
-Classical and used as such: the local Fourier/Clifford equivalence and the invariance
-of entanglement-type invariants; the cut-rank/state-complexity identity and its
-matroid form, including self-duality of $\lambda$; shortening--puncturing duality;
-the optimal-recovery and Chebyshev-centre identities, which belong to functional
-observability and information-based complexity. Related but distinct: frozen and
-backbone variables in random CSPs concern single-variable rigidity and cluster
-structure; and the super-resolution minimax rate for a cluster of $p$ nodes is of
-order $\mathrm{SRF}^{2p-1}\epsilon$, a different exponent from the single-direction
-linearised rate, and the two are different problems.
+\section{Prior art and limitations}
+Classical and used as such: the local Fourier/Clifford equivalence, and the
+invariance of entanglement-type invariants under local Clifford equivalence
+\cite{lcmatroids}, \cite{homological}, \cite{lcinvariants}; the
+cut-rank/state-complexity identity and its matroid form, including self-duality of
+$\lambda$ \cite{kashyap}; shortening--puncturing duality; unique
+$\F_2$-representability of binary matroids (Lemma~\ref{lem:matroid}); and the
+optimal-recovery and Chebyshev-centre identities,
+which belong to functional observability and information-based complexity
+\cite{funcobs}. The asymptotic-spectrum framework and the Euclidean price are those of
+\cite{strassen,oai2026}; Theorem~1.1 and eq.~(2.2) of \cite{oai2026} are used as
+stated there and are not reproved.
+
+Related but distinct: frozen and backbone variables in random CSPs
+\cite{achlioptas} concern single-variable rigidity and cluster structure, which is the
+case $|R|=1$ of regional mobility; solution-graph connectivity \cite{gopalan} concerns
+single-bit moves, the case $d=1$; and the super-resolution minimax rate for a cluster
+of $p$ nodes is of order $\mathrm{SRF}^{2p-1}\epsilon$ \cite{superres}, a different
+exponent from the single-direction linearised rate, the two being different problems.
 
 Not located in the literature reviewed: the exact combination of equal-dimensional
 connected binary dual codes, equality of all local-invariant tensor observables, sharp
@@ -303,56 +971,174 @@ recorded in the accompanying prior-art audit, without systematic database queryi
 citation-graph traversal, or examination of the matroid monograph literature, where the
 extremal bound in particular may be folklore.
 
-All claims are verified by exact scripts over $\mathbb Q$ and $\F_2$, run twice with
-byte-identical output. Lean~4 files certify only the arithmetic cores, and explicitly
-not the spectral or coding content.
+Scope limitations, restated. (i) Every dynamical statement is conditional on the
+uniform-proposal mechanism of \eqref{eq:idyn}. (ii) All results are over $\F_2$ for the
+codes and over a coefficient field of characteristic $\ne2$ for the tensors; nothing is
+asserted in characteristic two (Proposition~\ref{prop:scope}(b)). (iii)
+Theorem~\ref{thm:B} is a statement about the class $\mathcal C_{2s,s}$ with $s\ge2$;
+the $O_1$ value uses disconnected extremisers and the $O_2$/$O_3$ value uses connected
+ones, and the two mechanisms do not compose. (iv) We claim no flaw in \cite{oai2026},
+no new general tensor invariant, no SAT algorithm, and no complexity-class result.
+
+\section{Verification status}\label{sec:verification}
+We distinguish three levels and do not conflate them.
+
+\paragraph{Analytical proofs.} Propositions~\ref{prop:scope}, \ref{prop:cut},
+\ref{prop:profile}, Lemmas~\ref{lem:O0O1}, \ref{lem:range}, \ref{lem:marg},
+\ref{lem:matroid}, Theorems~\ref{thm:A}, \ref{thm:B1}, \ref{thm:B}, \ref{thm:C},
+\ref{thm:D}, \ref{thm:Dprime}, \ref{thm:E} and Corollary~\ref{cor:anti} are proved in
+the text above, from the classical inputs listed in the previous section. These proofs
+are human-written mathematics; they are not machine-checked.
+
+\paragraph{Finite computational checks.} Five scripts, $43$ assertions in total,
+run twice with byte-identical output, evaluate the statements on explicit finite
+ranges in exact arithmetic --- integer bit operations over $\F_2$ and
+\texttt{Fraction} arithmetic over $\mathbb Q$, with no floating-point comparison ---
+and every printed assertion is a computed boolean. They include:
+\begin{itemize}\itemsep1pt
+\item Proposition~\ref{prop:cut} and the decomposition \eqref{eq:decomp}: $\log_2$ of
+the \emph{actual} $R\mid R^c$ flattening rank over $\mathbb Q$ against the formula,
+and $|R|=\dvis+\dmob+\lambda$ with $\Idyn=\dvis+\lambda$, on $12\,264$ (code, region)
+pairs over \emph{every} subspace of $\F_2^n$ for $2\le n\le5$ (subspace counts
+matching the Galois numbers $5,16,67,374$);
+\item Theorem~\ref{thm:A}: properties (i)--(ix) from first principles for
+$2\le s\le8$, the labelled-cut-rank and connectedness checks exhaustive for $n\le12$,
+the mobility separation (ix) on all $35$ admissible $(s,r)$ pairs, and the local
+Fourier identity (vii) verified coefficientwise over $\mathbb Q$ for $s=2,3,4$;
+\item Lemma~\ref{lem:range} over \emph{every} code of $\mathcal C_{2s,s}$ for
+$s\le3$, and the four coordinate-subspace witnesses for $2\le s\le6$, with their
+$O_1$ agreement and $O_2$ separation checked over all labelled bipartitions for
+$2\le s\le5$;
+\item Theorem~\ref{thm:B1} on $210\,602$ (code pair, region) cases with matching cut
+rank at $n=4,6,8$, and Corollary~\ref{cor:anti} on $616\,128$ such triples at
+$n=4,5,6$;
+\item Theorem~\ref{thm:B}: the three moduli by exhaustive enumeration over every
+half-dimensional code at $n=4$ and $n=6$, all $2^n-2$ regions, with the observer keys
+computed separately, on the full class and on the connected subclass;
+\item Theorem~\ref{thm:Dprime} on $51\,000$ (code, region) pairs over every subset for
+$2\le n\le9$;
+\item Lemma~\ref{lem:marg} on $12\,726$ (code, region) pairs for $2\le n\le5$;
+Lemma~\ref{lem:matroid} on all $462$ subspaces for $2\le n\le5$; and the equivalence
+of Proposition~\ref{prop:profile}, with the vanishing condition evaluated from actual
+flattening ranks over $\mathbb Q$, on $438$ pairs over the $34$ fixed-coordinate-free
+codes with $2\le n\le4$, together with the $n=1$ counterexample;
+\item Theorem~\ref{thm:E}, both parts, by exact rational enumeration of
+$\mathcal P_M$ for $2\le k\le6$ and $k\le M\le k+8$.
+\end{itemize}
+These are confirmations on finite ranges and \emph{not} proofs of the general
+statements; where a statement is asymptotic, or is asserted for all $s$ or all $n$,
+only the proof in the text establishes it.
+
+\paragraph{Lean~4 verification of selected elementary statements.} The file
+\texttt{lean/Ambiguity.lean} contains six theorems,
+\begin{center}
+{\small\texttt{gap\_le}, \texttt{gap\_le\_connected}, \texttt{gap\_sharp},
+\texttt{gap\_min\_bound}, \texttt{int\_minimax\_achievable},
+\texttt{int\_minimax\_optimal},}
+\end{center}
+with no imports beyond the Lean core, no \texttt{sorry}, and axiom dependencies
+\texttt{[propext, Quot.sound]} only. They state, in abstract integer arithmetic over
+\texttt{Int}, the decomposition bound and its connected and complementary forms
+behind Theorem~\ref{thm:B1}, and the two halves of the integer minimax identity of
+Theorem~\ref{thm:C}(b). They do \emph{not} formalise any coding-theoretic, matroid,
+tensor or spectral content: nothing in the file mentions $\F_2$, codes, shortening,
+prices or Theorem~1.1 of \cite{oai2026}, and in particular the identification of the
+three integer variables with $\dvis$, $\dmob$ and $\lambda$ is \emph{not} formalised.
+They are therefore not machine verification of Theorem~\ref{thm:A},
+Theorem~\ref{thm:B}, Theorem~\ref{thm:E} or Proposition~\ref{prop:profile}.
+Formalising elementary arithmetic does not constitute machine verification of the
+spectral theorem.
 
 \section*{AI-assistance disclosure}
 The research questions, the governing principle, the choice of targets, and all
-scientific and release judgements are the author's. An AI assistant (Claude, Anthropic)
-was used for: derivation and checking of the algebraic identities; implementation of
-the exact verification suites in Python over $\mathbb Q$ and $\F_2$; the exhaustive
-censuses and the search for extremal witnesses; drafting of the Lean~4 files; targeted
-literature search and attribution drafting; and manuscript drafting. Every quantitative
-claim in this paper is produced by a script whose printed assertions are computed
-booleans, run twice with byte-identical output. The assistant also located errors in
-the author's earlier drafts --- an observer specification that used unlabelled rather
-than labelled coordinate marginals, and an over-general statement about connectedness
---- both of which are corrected here and recorded in the accompanying correction ledger.
+scientific and release judgements are the author's. Two AI systems were used, with
+distinct roles.
+
+\emph{ChatGPT (OpenAI)} reviewed the author's drafts. It identified the observer
+specification issue in an earlier version --- the ambiguity bound had been stated for
+an observer whose coordinate marginals were not labelled --- and it reviewed the
+compiled version~1.0 of this manuscript and produced the list of bounded revisions
+acted on in version~1.1: standalone proofs of the five main theorems, explicit
+treatment of regions larger than half the coordinates, the characteristic-two
+qualification, the specification of the constants $a,b$ in Theorem~\ref{thm:C}(c) and
+of $M\ge k$ in Theorem~\ref{thm:E}, and the corrections to the verification and
+disclosure language.
+
+\emph{Claude (Anthropic)} confirmed that the reported specification issue was genuine
+and established that correcting it \emph{strengthens} the result, the connectedness
+hypothesis becoming unnecessary; derived and checked the algebraic identities;
+implemented the exact verification suites in Python over $\mathbb Q$ and $\F_2$; ran
+the exhaustive censuses and the search for extremal witnesses; drafted the Lean~4
+files; wrote the standalone proofs presented here; carried out the targeted literature
+search and attribution drafting; and drafted the manuscript. It also located an
+over-general statement about connectedness in an earlier draft, now corrected and
+recorded in the accompanying correction ledger.
+
+Every quantitative claim in this paper that is marked as computational is produced by a
+script whose printed assertions are computed booleans, run twice with byte-identical
+output; the analytical proofs are as described in Section~\ref{sec:verification}.
 Responsibility for the content rests with the author.
 
 \section*{Reproducibility}
-All claims are verified by \texttt{run\_all.sh} (standard library only; 32 assertions,
-run twice with byte-identical output). The Lean~4 file certifies two arithmetic cores
-only --- the decomposition bound and the integer minimax identity --- and its header
-enumerates what it does \emph{not} cover, including Theorem~1.1 of \cite{oai2026} and
-all coding-theoretic content. Formalising elementary arithmetic does not constitute
-machine verification of the spectral theorem.
+Code, data, logs, the Lean file and this manuscript are in the repository
+\begin{center}
+\url{https://github.com/innerlightr-wq/algorithmic-resolution-sat}
+\end{center}
+under \texttt{extensions/observational-blindness-2026-12-06/}. The extension was first
+released as \texttt{v0.4.0},
+\begin{center}
+{\small\url{https://github.com/innerlightr-wq/algorithmic-resolution-sat/releases/tag/v0.4.0}}
+\end{center}
+at commit \texttt{f40e652b4218302a7e745bf412893a2eaa36e4e7}; that tag is unchanged, and
+the present revision (manuscript version~1.1) is published as the corrective release
+\texttt{v0.4.1}. Running \texttt{run\_all.sh} reproduces all $43$ computational
+assertions with the Python standard library only; \texttt{SHA256SUMS.txt} pins every file, and
+\texttt{REPRODUCIBILITY.md} records the interpreter version, the run identifiers and
+the byte-identical repeat.
 
 \begin{thebibliography}{99}
 \bibitem{oai2026} OpenAI. \emph{Euclidean Geometry in the Asymptotic Spectrum of
 Tensors.} 24 November 2026.
 \url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}
-\bibitem{lcmatroids} \emph{On Local Equivalence, Surface Code States and Matroids.}
+\bibitem{strassen} V.~Strassen. \emph{The asymptotic spectrum of tensors.}
+J.~Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+\bibitem{lcmatroids} P.~Sarvepalli, R.~Raussendorf. \emph{Local equivalence,
+surface-code states, and matroids.} Phys.\ Rev.\ A (2010).
 \url{https://arxiv.org/abs/0911.1571}
-\bibitem{homological} \emph{Homological invariants of stabilizer states.}
+\bibitem{homological} K.~Wirthm\"uller. \emph{Homological invariants of stabilizer
+states.} Quantum Inf.\ Comput.\ \textbf{8} (2008), 595.
 \url{https://arxiv.org/abs/quant-ph/0611131}
-\bibitem{lcinvariants} \emph{Finite set of invariants to characterize local Clifford
-equivalence of stabilizer states.} \url{https://arxiv.org/abs/quant-ph/0410165}
-\bibitem{kashyap} N.~Kashyap. \emph{Matroid Pathwidth and Code Trellis Complexity.}
-\url{https://arxiv.org/abs/0705.1384}
+\bibitem{lcinvariants} M.~van den Nest, J.~Dehaene, B.~De Moor. \emph{Finite set of
+invariants to characterize local Clifford equivalence of stabilizer states.}
+Phys.\ Rev.\ A \textbf{72} (2005), 014307.
+\url{https://arxiv.org/abs/quant-ph/0410165}
+\bibitem{kashyap} N.~Kashyap. \emph{Matroid pathwidth and code trellis complexity.}
+Preprint, 2007. \url{https://arxiv.org/abs/0705.1384}
 \bibitem{gopalan} P.~Gopalan, P.~G.~Kolaitis, E.~Maneva, C.~H.~Papadimitriou.
-\emph{The Connectivity of Boolean Satisfiability: Computational and Structural
-Dichotomies.} \url{https://arxiv.org/abs/cs/0609072}
+\emph{The connectivity of Boolean satisfiability: computational and structural
+dichotomies.} ICALP 2006. \url{https://arxiv.org/abs/cs/0609072}
 \bibitem{achlioptas} D.~Achlioptas, F.~Ricci-Tersenghi. \emph{On the solution-space
-geometry of random constraint satisfaction problems.} STOC 2006.
+geometry of random constraint satisfaction problems.} STOC 2006, 130--139.
 \bibitem{funcobs} A.~N.~Montanari, C.~Duan, L.~A.~Aguirre, A.~E.~Motter.
 \emph{Functional observability and target state estimation in large-scale networks.}
-PNAS 119 (2022). \url{https://doi.org/10.1073/pnas.2113750119}
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{119} (2022), e2113750119.
+\url{https://doi.org/10.1073/pnas.2113750119}
 \bibitem{superres} D.~Batenkov, G.~Goldman, Y.~Yomdin. \emph{Super-resolution of
-near-colliding point sources.} \url{https://arxiv.org/abs/1904.09186}
-\bibitem{strassen} V.~Strassen. \emph{The asymptotic spectrum of tensors.}
-J.~Reine Angew.\ Math.\ 384 (1988), 102--152.
+near-colliding point sources.} Preprint, 2019.
+\url{https://arxiv.org/abs/1904.09186}
+\bibitem{sat2026} E.~De Jes\'us. \emph{Algorithmic Resolution and Geometric
+Distinguishability in SAT Solution Spaces.} Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23038050} (version DOI; concept DOI
+\texttt{10.5281/zenodo.18216781}).
+\bibitem{erv2026} E.~De Jes\'us. \emph{Encoding-Relative Variance (ERV) Barrier.}
+Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.18269283} (version DOI; concept
+DOI \texttt{10.5281/zenodo.18236865}).
+\bibitem{clusterblind} E.~De Jes\'us. \emph{Confluent Interpolation and Cluster Blind
+Spots in Finite-Window Weil Detectors.} Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.23643690}
+\bibitem{primegap} E.~De Jes\'us. \emph{Projection-Induced Coherence in Prime Gap
+Statistics: Baseline Geometry, Operator Alignment, and Residual Structure.}
+Unpublished manuscript, January 2026 (no DOI assigned).
 \end{thebibliography}
 
 \end{document}
